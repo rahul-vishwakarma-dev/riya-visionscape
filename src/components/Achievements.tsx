@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Trophy, Zap, MessageSquare, TrendingUp, Users } from "lucide-react";
+import CountUp from "react-countup";
 
 const achievements = [
   {
@@ -39,7 +40,7 @@ export const Achievements = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section className="py-20 relative">
+    <section id="achievements" className="py-20 relative">
       <div className="container mx-auto px-4">
         <motion.div
           ref={ref}
@@ -93,7 +94,7 @@ export const Achievements = () => {
             ))}
           </div>
 
-          {/* Stats counter */}
+          {/* Stats counter with animated numbers */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -101,21 +102,29 @@ export const Achievements = () => {
             className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mt-16"
           >
             {[
-              { number: "3+", label: "Years Experience" },
-              { number: "10+", label: "Projects Completed" },
-              { number: "5+", label: "Technologies" },
-              { number: "100%", label: "Client Satisfaction" }
+              { number: 3, suffix: "+", label: "Years Experience" },
+              { number: 10, suffix: "+", label: "Projects Completed" },
+              { number: 5, suffix: "+", label: "Technologies" },
+              { number: 100, suffix: "%", label: "Client Satisfaction" }
             ].map((stat, idx) => (
-              <div key={idx} className="text-center">
+              <div key={idx} className="text-center glass-card p-6 rounded-xl">
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={isInView ? { scale: 1 } : {}}
                   transition={{ duration: 0.5, delay: idx * 0.1 + 0.7 }}
                   className="text-4xl font-bold gradient-text mb-2"
                 >
-                  {stat.number}
+                  {isInView && (
+                    <CountUp
+                      start={0}
+                      end={stat.number}
+                      duration={2.5}
+                      delay={idx * 0.2}
+                      suffix={stat.suffix}
+                    />
+                  )}
                 </motion.div>
-                <p className="text-sm text-muted-foreground">{stat.label}</p>
+                <p className="text-sm text-muted-foreground font-medium">{stat.label}</p>
               </div>
             ))}
           </motion.div>

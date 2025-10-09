@@ -1,32 +1,53 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Code2, Database, Cloud, Wrench } from "lucide-react";
 
+// Tech stack with proper visual representation
 const skillCategories = [
   {
-    icon: Code2,
     title: "Frontend",
-    color: "primary",
-    skills: ["Angular", "HTML5", "CSS3", "JavaScript", "TypeScript", "jQuery", "Bootstrap", "TailwindCSS"]
+    skills: [
+      { name: "Angular", icon: "⚡", color: "text-red-500" },
+      { name: "HTML5", icon: "🌐", color: "text-orange-500" },
+      { name: "CSS3", icon: "🎨", color: "text-blue-500" },
+      { name: "JavaScript", icon: "⚡", color: "text-yellow-500" },
+      { name: "TypeScript", icon: "📘", color: "text-blue-600" },
+      { name: "jQuery", icon: "💫", color: "text-cyan-500" },
+      { name: "Bootstrap", icon: "🅱️", color: "text-purple-600" },
+      { name: "TailwindCSS", icon: "🎯", color: "text-cyan-400" },
+    ]
   },
   {
-    icon: Database,
     title: "Backend",
-    color: "secondary",
-    skills: [".NET Core", "ASP.NET MVC", "C#", "VB.NET", "REST APIs", "WebSocket"]
+    skills: [
+      { name: ".NET Core", icon: "🔷", color: "text-purple-600" },
+      { name: "ASP.NET MVC", icon: "🌐", color: "text-blue-600" },
+      { name: "C#", icon: "©️", color: "text-green-600" },
+      { name: "VB.NET", icon: "📝", color: "text-blue-500" },
+      { name: "REST APIs", icon: "🔌", color: "text-green-500" },
+      { name: "WebSocket", icon: "🔗", color: "text-yellow-600" },
+    ]
   },
   {
-    icon: Database,
     title: "Database",
-    color: "primary",
-    skills: ["SQL Server", "MySQL", "MongoDB", "RedisDB"]
+    skills: [
+      { name: "SQL Server", icon: "🗄️", color: "text-red-600" },
+      { name: "MySQL", icon: "🐬", color: "text-blue-500" },
+      { name: "MongoDB", icon: "🍃", color: "text-green-600" },
+      { name: "RedisDB", icon: "⚡", color: "text-red-500" },
+    ]
   },
   {
-    icon: Wrench,
     title: "Tools & Cloud",
-    color: "secondary",
-    skills: ["Visual Studio", "Git", "Docker", "Azure", "Firebase", "Jira", "GCP"]
+    skills: [
+      { name: "Visual Studio", icon: "💻", color: "text-purple-600" },
+      { name: "Git", icon: "📦", color: "text-orange-500" },
+      { name: "Docker", icon: "🐳", color: "text-blue-500" },
+      { name: "Azure", icon: "☁️", color: "text-blue-600" },
+      { name: "Firebase", icon: "🔥", color: "text-yellow-500" },
+      { name: "Jira", icon: "📊", color: "text-blue-600" },
+      { name: "GCP", icon: "☁️", color: "text-green-500" },
+    ]
   }
 ];
 
@@ -35,7 +56,7 @@ export const Skills = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section className="py-20 relative">
+    <section id="skills" className="py-20 relative">
       <div className="container mx-auto px-4">
         <motion.div
           ref={ref}
@@ -59,55 +80,31 @@ export const Skills = () => {
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 className="glass-card p-6 rounded-xl hover:scale-105 transition-transform duration-300"
               >
-                <div className={`w-14 h-14 rounded-lg bg-${category.color}/10 flex items-center justify-center mb-4`}>
-                  <category.icon className={`w-7 h-7 text-${category.color}`} />
-                </div>
+                <h3 className="text-xl font-bold mb-6 text-center gradient-text">
+                  {category.title}
+                </h3>
                 
-                <h3 className="text-xl font-bold mb-4">{category.title}</h3>
-                
-                <div className="flex flex-wrap gap-2">
+                <div className="grid grid-cols-2 gap-3">
                   {category.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-3 py-1 text-sm rounded-full bg-muted/50 border border-border hover:border-primary/50 transition-colors"
+                    <motion.div
+                      key={skill.name}
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                      transition={{ duration: 0.3 }}
+                      className="flex flex-col items-center gap-2 p-3 rounded-lg bg-muted/30 hover:bg-muted/50 border border-border hover:border-primary/50 transition-all group"
                     >
-                      {skill}
-                    </span>
+                      <span className={`text-3xl ${skill.color} group-hover:scale-125 transition-transform`}>
+                        {skill.icon}
+                      </span>
+                      <span className="text-xs font-medium text-center leading-tight">
+                        {skill.name}
+                      </span>
+                    </motion.div>
                   ))}
                 </div>
               </motion.div>
             ))}
           </div>
-
-          {/* Skill Progress Bars */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="mt-16 max-w-4xl mx-auto space-y-4"
-          >
-            {[
-              { name: ".NET & C#", level: 95 },
-              { name: "Angular", level: 90 },
-              { name: "SQL Server", level: 85 },
-              { name: "Cloud Technologies", level: 75 }
-            ].map((skill, idx) => (
-              <div key={skill.name} className="glass-card p-4 rounded-lg">
-                <div className="flex justify-between mb-2">
-                  <span className="font-medium">{skill.name}</span>
-                  <span className="text-primary">{skill.level}%</span>
-                </div>
-                <div className="h-2 bg-muted rounded-full overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={isInView ? { width: `${skill.level}%` } : {}}
-                    transition={{ duration: 1, delay: idx * 0.2 + 0.7 }}
-                    className="h-full bg-gradient-to-r from-primary to-secondary"
-                  />
-                </div>
-              </div>
-            ))}
-          </motion.div>
         </motion.div>
       </div>
     </section>

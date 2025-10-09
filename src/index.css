@@ -8,6 +8,54 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
+    --background: 0 0% 100%;
+    --foreground: 223 47% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 223 47% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 223 47% 8%;
+
+    --primary: 189 97% 60%;
+    --primary-foreground: 223 47% 8%;
+    --primary-glow: 189 97% 75%;
+
+    --secondary: 271 81% 65%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 271 91% 75%;
+    --accent-foreground: 223 47% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 189 97% 60%;
+
+    --radius: 1rem;
+
+    /* Custom gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(189 97% 60%), hsl(271 81% 65%));
+    --gradient-glow: linear-gradient(135deg, hsl(189 97% 60% / 0.2), hsl(271 81% 65% / 0.2));
+    --gradient-radial: radial-gradient(circle at top, hsl(189 97% 60% / 0.08), transparent 50%);
+    
+    /* Shadows & glows */
+    --glow-primary: 0 0 30px hsl(189 97% 60% / 0.4), 0 0 60px hsl(189 97% 60% / 0.2);
+    --glow-secondary: 0 0 30px hsl(271 81% 65% / 0.4), 0 0 60px hsl(271 81% 65% / 0.2);
+    --shadow-card: 0 10px 40px hsl(223 47% 4% / 0.1);
+    --shadow-elevated: 0 20px 60px hsl(223 47% 4% / 0.15);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
     --background: 223 47% 8%;
     --foreground: 210 40% 98%;
 
@@ -37,22 +85,10 @@ All colors MUST be HSL.
     --input: 223 27% 20%;
     --ring: 189 97% 60%;
 
-    --radius: 1rem;
-
     /* Custom gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(189 97% 60%), hsl(271 81% 65%));
-    --gradient-glow: linear-gradient(135deg, hsl(189 97% 60% / 0.2), hsl(271 81% 65% / 0.2));
     --gradient-radial: radial-gradient(circle at top, hsl(189 97% 60% / 0.15), transparent 50%);
-    
-    /* Shadows & glows */
-    --glow-primary: 0 0 30px hsl(189 97% 60% / 0.4), 0 0 60px hsl(189 97% 60% / 0.2);
-    --glow-secondary: 0 0 30px hsl(271 81% 65% / 0.4), 0 0 60px hsl(271 81% 65% / 0.2);
     --shadow-card: 0 10px 40px hsl(223 47% 4% / 0.5);
     --shadow-elevated: 0 20px 60px hsl(223 47% 4% / 0.7);
-    
-    /* Animations */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   }
 }
 
@@ -92,9 +128,13 @@ All colors MUST be HSL.
   }
   
   .glass-card {
-    background: hsl(223 39% 12% / 0.6);
+    background: hsl(var(--card) / 0.6);
     backdrop-filter: blur(12px);
-    border: 1px solid hsl(223 27% 25% / 0.5);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  .dark .glass-card {
+    background: hsl(223 39% 12% / 0.6);
   }
   
   .animate-float {
