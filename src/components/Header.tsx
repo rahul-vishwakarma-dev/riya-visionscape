@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Moon, Sun, Home, User, Code, Briefcase, FolderGit2, Award, Mail } from "lucide-react";
+import { Menu, X, Moon, Sun, Home, User, Code, Briefcase, FolderGit2, Award, Mail, MessageSquare } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "next-themes";
+import { Link } from "react-router-dom";
 
 const navItems = [
   { icon: Home, label: "Home", href: "#" },
@@ -12,6 +13,7 @@ const navItems = [
   { icon: FolderGit2, label: "Projects", href: "#projects" },
   { icon: Award, label: "Achievements", href: "#achievements" },
   { icon: Mail, label: "Contact", href: "#contact" },
+  { icon: MessageSquare, label: "Messages", href: "/contacted", isRoute: true },
 ];
 
 export const Header = () => {
@@ -68,16 +70,32 @@ export const Header = () => {
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-1">
               {navItems.map((item, idx) => (
-                <motion.button
-                  key={item.label}
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.1 }}
-                  onClick={() => scrollToSection(item.href)}
-                  className="px-4 py-2 rounded-lg text-sm font-medium transition-colors hover:text-primary hover:bg-primary/10"
-                >
-                  {item.label}
-                </motion.button>
+                item.isRoute ? (
+                  <motion.div
+                    key={item.label}
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: idx * 0.1 }}
+                  >
+                    <Link
+                      to={item.href}
+                      className="px-4 py-2 rounded-lg text-sm font-medium transition-colors hover:text-primary hover:bg-primary/10"
+                    >
+                      {item.label}
+                    </Link>
+                  </motion.div>
+                ) : (
+                  <motion.button
+                    key={item.label}
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: idx * 0.1 }}
+                    onClick={() => scrollToSection(item.href)}
+                    className="px-4 py-2 rounded-lg text-sm font-medium transition-colors hover:text-primary hover:bg-primary/10"
+                  >
+                    {item.label}
+                  </motion.button>
+                )
               ))}
             </nav>
 
@@ -119,14 +137,25 @@ export const Header = () => {
             >
               <div className="container mx-auto px-4 py-4 space-y-2">
                 {navItems.map((item) => (
-                  <button
-                    key={item.label}
-                    onClick={() => scrollToSection(item.href)}
-                    className="flex items-center gap-3 w-full px-4 py-3 rounded-lg text-left transition-colors hover:bg-primary/10 hover:text-primary"
-                  >
-                    <item.icon className="h-5 w-5" />
-                    <span className="font-medium">{item.label}</span>
-                  </button>
+                  item.isRoute ? (
+                    <Link
+                      key={item.label}
+                      to={item.href}
+                      className="flex items-center gap-3 w-full px-4 py-3 rounded-lg text-left transition-colors hover:bg-primary/10 hover:text-primary"
+                    >
+                      <item.icon className="h-5 w-5" />
+                      <span className="font-medium">{item.label}</span>
+                    </Link>
+                  ) : (
+                    <button
+                      key={item.label}
+                      onClick={() => scrollToSection(item.href)}
+                      className="flex items-center gap-3 w-full px-4 py-3 rounded-lg text-left transition-colors hover:bg-primary/10 hover:text-primary"
+                    >
+                      <item.icon className="h-5 w-5" />
+                      <span className="font-medium">{item.label}</span>
+                    </button>
+                  )
                 ))}
               </div>
             </motion.div>

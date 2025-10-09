@@ -47,12 +47,13 @@ export const About = () => {
               className="space-y-6"
             >
               <h3 className="text-3xl font-bold">
-                Senior .NET Full Stack Developer
+                .NET Full Stack Developer
               </h3>
               
               <p className="text-lg text-muted-foreground leading-relaxed">
-                With over 3 years of experience in building robust web and desktop applications, 
-                I specialize in .NET technologies, Angular, and modern cloud solutions.
+                Proficient .NET Developer with hands-on experience in building scalable web and desktop applications 
+                using .NET MVC, ASP.NET, and C#. Skilled in developing full-stack POS and web solutions, 
+                with a collaborative approach to delivering high-quality, client-focused software.
               </p>
 
               <p className="text-lg text-muted-foreground leading-relaxed">

@@ -7,23 +7,24 @@ const experiences = [
   {
     role: ".NET Full Stack Developer",
     company: "Technometrics Solution Pvt. Ltd.",
-    period: "2023 - Present",
-    description: "Leading development of enterprise-level applications using .NET Core and Angular. Architected scalable solutions and mentored junior developers.",
+    period: "07/2023 - Present",
+    description: "Gained practical experience in .NET and C# development under senior guidance. Contributed to the Airline Reservation System project, enhancing booking and admin functionalities.",
     achievements: [
-      "Reduced application load time by 30%",
-      "Implemented real-time features increasing engagement by 20%",
-      "Led migration to microservices architecture"
+      "Assisted in building user-friendly interface using .NET, Angular, and Bootstrap",
+      "Supported database management tasks, including schema design and data migration",
+      "Contributed to Airline Reservation System project enhancements"
     ]
   },
   {
-    role: ".NET Full Stack Developer",
+    role: "Full-Stack Developer",
     company: "Corecard Software India Pvt. Ltd.",
-    period: "2022 - 2023",
-    description: "Developed and maintained financial software solutions with focus on payment processing systems and admin dashboards.",
+    period: "07/2022 - 04/2023",
+    description: "Developed software solutions using the .NET framework in collaboration with senior developers. Built POS modules for sales, inventory, and payment processing.",
     achievements: [
-      "Optimized database queries improving performance by 40%",
-      "Built responsive admin panels with Angular",
-      "Integrated third-party payment APIs"
+      "Wrote scalable code in C# for web and desktop applications",
+      "Built POS modules for sales, inventory, and payment processing",
+      "Integrated third-party APIs for enhanced functionality in the POS system",
+      "Encouraged a collaborative team culture and shared technical knowledge"
     ]
   }
 ];

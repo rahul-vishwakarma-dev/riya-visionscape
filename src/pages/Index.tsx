@@ -24,6 +24,8 @@ const Index = () => {
         <div className="container mx-auto px-4 text-center text-muted-foreground">
           <p>© 2024 Riya Tiwari. Built with React, TypeScript & Tailwind CSS</p>
           <p className="text-sm mt-2">Senior .NET Full Stack Developer</p>
+          <p className="text-sm mt-1">📧 riyatiwari7805@gmail.com | 📞 +91 7805901694</p>
+          <p className="text-sm mt-1">📍 Ahmedabad, Gujarat</p>
         </div>
       </footer>
     </div>

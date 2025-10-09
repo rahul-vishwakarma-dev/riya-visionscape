@@ -5,7 +5,9 @@ import { Mail, Linkedin, Github, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { submitContactForm } from "@/lib/contactService";
 
 export const Contact = () => {
   const ref = useRef(null);
@@ -14,21 +16,36 @@ export const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    subject: "",
     message: ""
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Message sent!",
-      description: "Thank you for reaching out. I'll get back to you soon!",
-    });
-    setFormData({ name: "", email: "", message: "" });
+    setIsSubmitting(true);
+
+    try {
+      await submitContactForm(formData);
+      toast({
+        title: "Message sent!",
+        description: "Thank you for reaching out. I'll get back to you soon!",
+      });
+      setFormData({ name: "", email: "", subject: "", message: "" });
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to send message. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const socialLinks = [
-    { icon: Mail, label: "Email", href: "mailto:riya.tiwari@example.com", color: "primary" },
-    { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com", color: "secondary" },
+    { icon: Mail, label: "Email", href: "mailto:riyatiwari7805@gmail.com", color: "primary" },
+    { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/riya-tiwari-69bbb51b5", color: "secondary" },
     { icon: Github, label: "GitHub", href: "https://github.com", color: "primary" }
   ];
 
@@ -81,6 +98,23 @@ export const Contact = () => {
                 </div>
 
                 <div>
+                  <label className="block text-sm font-medium mb-2">Subject</label>
+                  <Select value={formData.subject} onValueChange={(value) => setFormData({ ...formData, subject: value })}>
+                    <SelectTrigger className="bg-background/50 border-border focus:border-primary">
+                      <SelectValue placeholder="Select a subject" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="job-opportunity">Job Opportunity</SelectItem>
+                      <SelectItem value="freelance-project">Freelance Project</SelectItem>
+                      <SelectItem value="collaboration">Collaboration</SelectItem>
+                      <SelectItem value="technical-consultation">Technical Consultation</SelectItem>
+                      <SelectItem value="general-inquiry">General Inquiry</SelectItem>
+                      <SelectItem value="other">Other</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div>
                   <label className="block text-sm font-medium mb-2">Message</label>
                   <Textarea
                     value={formData.message}
@@ -94,11 +128,12 @@ export const Contact = () => {
 
                 <Button
                   type="submit"
+                  disabled={isSubmitting}
                   className="w-full bg-primary hover:bg-primary/90 text-primary-foreground glow-border-primary"
                   size="lg"
                 >
                   <Send className="w-4 h-4 mr-2" />
-                  Send Message
+                  {isSubmitting ? "Sending..." : "Send Message"}
                 </Button>
               </form>
             </motion.div>

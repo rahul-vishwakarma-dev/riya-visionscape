@@ -7,30 +7,30 @@ import { Button } from "@/components/ui/button";
 const projects = [
   {
     title: "Airline Reservation System",
-    description: "Comprehensive flight booking platform with admin dashboard for managing reservations, flights, and customer data. Built with .NET Core, Angular, and SQL Server.",
-    tech: [".NET Core", "Angular", "C#", "SQL Server", "REST API"],
-    features: ["Real-time seat availability", "Payment integration", "Admin analytics dashboard"],
+    description: "Built an airline reservation system for booking and managing flights, with an admin panel for efficient data management. Improved booking process and streamlined admin operations.",
+    tech: [".NET", "Angular", "C#", "HTML/CSS", "SQL Server"],
+    features: ["Flight booking and schedule management", "Admin panel for user accounts and flight details", "Improved booking efficiency"],
     gradient: "from-cyan-500 to-blue-500"
   },
   {
-    title: "POS System",
-    description: "Point of Sale system for retail management with inventory tracking, sales reporting, and customer management. Increased transaction speed by 40%.",
-    tech: ["VB.NET", "C#", "SQL Server", "Windows Forms"],
-    features: ["Inventory management", "Sales analytics", "Receipt printing"],
+    title: "Point of Sale (POS) System",
+    description: "Developed a Point of Sale system that serves as a comprehensive solution for managing sales, inventory, and customer data, integrating modules for payment processing, transaction tracking, and inventory control.",
+    tech: [".NET", "C#", "VB.NET", "HTML/CSS", "JavaScript"],
+    features: ["Inventory tracking", "Sales reporting", "Customer management", "Payment processing"],
     gradient: "from-purple-500 to-pink-500"
   },
   {
     title: "Real-Time Chat Application",
-    description: "Enterprise chat solution with WebSocket for instant messaging, file sharing, and group conversations. Improved user engagement by 20%.",
-    tech: [".NET", "WebSocket", "JavaScript", "Redis", "SignalR"],
-    features: ["Real-time messaging", "File sharing", "Group chats", "Online status"],
+    description: "Developed a real-time chat application with instant messaging capabilities using WebSocket, ensuring a smooth and responsive user experience.",
+    tech: [".NET", "WebSocket", "HTML/CSS", "JavaScript"],
+    features: ["Real-time messaging", "Instant communication", "Responsive user experience"],
     gradient: "from-emerald-500 to-teal-500"
   },
   {
     title: "Google Cloud Challenge Project",
-    description: "Cloud-native application built during Google Developer Student Club challenge, utilizing Firebase, Cloud Functions, and GCP infrastructure.",
-    tech: ["Firebase", "GCP", "Cloud Functions", "Firestore"],
-    features: ["Serverless architecture", "Real-time database", "Cloud storage"],
+    description: "Participated in Google's 30-day Cloud Challenge, building and deploying scalable applications on Google Cloud, learning advanced cloud functionalities like storage, compute, and data handling.",
+    tech: ["Google Cloud Platform", "Firebase"],
+    features: ["Cloud deployment", "Scalable infrastructure", "Advanced cloud functionalities"],
     gradient: "from-orange-500 to-red-500"
   }
 ];

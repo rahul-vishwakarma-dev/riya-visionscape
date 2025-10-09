@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroBackground from "@/assets/hero-bg.jpg";
 
@@ -40,6 +40,15 @@ export const Hero = () => {
 
   const scrollToContent = () => {
     document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const downloadResume = () => {
+    const link = document.createElement('a');
+    link.href = '/R2_Resume.pdf';
+    link.download = 'Riya_Tiwari_Resume.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   return (
@@ -86,7 +95,7 @@ export const Hero = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1 }}
-            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8"
+            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-12"
           >
             Passionate about crafting scalable web and desktop applications with clean architecture and modern UI.
           </motion.p>
@@ -112,6 +121,15 @@ export const Hero = () => {
             >
               Get In Touch
             </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="border-secondary text-secondary hover:bg-secondary/10"
+              onClick={downloadResume}
+            >
+              <Download className="w-4 h-4 mr-2" />
+              My Resume
+            </Button>
           </motion.div>
         </motion.div>
 
@@ -120,7 +138,7 @@ export const Hero = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2, duration: 1 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 cursor-pointer"
+          className="absolute bottom-16 left-1/2 -translate-x-1/2 cursor-pointer"
           onClick={scrollToContent}
         >
           <motion.div

@@ -7,30 +7,30 @@ import CountUp from "react-countup";
 const achievements = [
   {
     icon: Users,
-    title: "Core Team Member",
+    title: "Core Team Recognition",
     org: "Google Developer Student Club",
-    description: "Led technical workshops and mentored students in modern web development practices",
+    description: "Selected for GDSC core team, showcasing leadership and technical skills",
     color: "primary"
   },
   {
     icon: Zap,
     title: "Performance Optimization",
     metric: "30% Faster",
-    description: "Reduced application load time significantly through code optimization and caching strategies",
+    description: "Reduced app load time by 30% through code optimization and caching",
     color: "secondary"
   },
   {
     icon: MessageSquare,
     title: "Real-time Communication",
     metric: "20% Growth",
-    description: "Implemented WebSocket-based chat increasing user engagement and retention",
+    description: "Built real-time chat with WebSocket, increasing engagement by 20%",
     color: "primary"
   },
   {
     icon: TrendingUp,
     title: "Transaction Speed",
     metric: "40% Increase",
-    description: "Optimized POS system performance with efficient database queries and indexing",
+    description: "Led POS system development, boosting transaction efficiency by 40%",
     color: "secondary"
   }
 ];

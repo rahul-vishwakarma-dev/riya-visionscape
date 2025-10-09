@@ -5,48 +5,61 @@ import { useRef } from "react";
 // Tech stack with proper visual representation
 const skillCategories = [
   {
-    title: "Frontend",
+    title: "Programming Languages",
     skills: [
-      { name: "Angular", icon: "⚡", color: "text-red-500" },
-      { name: "HTML5", icon: "🌐", color: "text-orange-500" },
-      { name: "CSS3", icon: "🎨", color: "text-blue-500" },
+      { name: "C#", icon: "©️", color: "text-green-600" },
+      { name: "VB.NET", icon: "📝", color: "text-blue-500" },
+      { name: "Python", icon: "🐍", color: "text-yellow-500" },
       { name: "JavaScript", icon: "⚡", color: "text-yellow-500" },
-      { name: "TypeScript", icon: "📘", color: "text-blue-600" },
+    ]
+  },
+  {
+    title: "Web Development",
+    skills: [
+      { name: "HTML", icon: "🌐", color: "text-orange-500" },
+      { name: "CSS", icon: "🎨", color: "text-blue-500" },
+      { name: "JavaScript", icon: "⚡", color: "text-yellow-500" },
+      { name: "Angular", icon: "⚡", color: "text-red-500" },
       { name: "jQuery", icon: "💫", color: "text-cyan-500" },
       { name: "Bootstrap", icon: "🅱️", color: "text-purple-600" },
       { name: "TailwindCSS", icon: "🎯", color: "text-cyan-400" },
     ]
   },
   {
-    title: "Backend",
+    title: "Frameworks",
     skills: [
-      { name: ".NET Core", icon: "🔷", color: "text-purple-600" },
-      { name: "ASP.NET MVC", icon: "🌐", color: "text-blue-600" },
-      { name: "C#", icon: "©️", color: "text-green-600" },
-      { name: "VB.NET", icon: "📝", color: "text-blue-500" },
-      { name: "REST APIs", icon: "🔌", color: "text-green-500" },
-      { name: "WebSocket", icon: "🔗", color: "text-yellow-600" },
+      { name: ".NET MVC", icon: "🔷", color: "text-purple-600" },
+      { name: "ASP.NET", icon: "🌐", color: "text-blue-600" },
+      { name: "ASP.NET Core", icon: "🔷", color: "text-purple-600" },
     ]
   },
   {
-    title: "Database",
+    title: "Databases",
     skills: [
       { name: "SQL Server", icon: "🗄️", color: "text-red-600" },
       { name: "MySQL", icon: "🐬", color: "text-blue-500" },
+      { name: "SQLite", icon: "🗃️", color: "text-blue-400" },
       { name: "MongoDB", icon: "🍃", color: "text-green-600" },
       { name: "RedisDB", icon: "⚡", color: "text-red-500" },
     ]
   },
   {
-    title: "Tools & Cloud",
+    title: "Development Tools",
     skills: [
-      { name: "Visual Studio", icon: "💻", color: "text-purple-600" },
       { name: "Git", icon: "📦", color: "text-orange-500" },
-      { name: "Docker", icon: "🐳", color: "text-blue-500" },
+      { name: "Visual Studio", icon: "💻", color: "text-purple-600" },
       { name: "Azure", icon: "☁️", color: "text-blue-600" },
-      { name: "Firebase", icon: "🔥", color: "text-yellow-500" },
+      { name: "Docker", icon: "🐳", color: "text-blue-500" },
       { name: "Jira", icon: "📊", color: "text-blue-600" },
-      { name: "GCP", icon: "☁️", color: "text-green-500" },
+    ]
+  },
+  {
+    title: "APIs & Integrations",
+    skills: [
+      { name: "RESTful APIs", icon: "🔌", color: "text-green-500" },
+      { name: "JSON", icon: "📄", color: "text-yellow-500" },
+      { name: "SOAP", icon: "🧼", color: "text-blue-500" },
+      { name: "WebSocket", icon: "🔗", color: "text-yellow-600" },
     ]
   }
 ];
@@ -71,7 +84,7 @@ export const Skills = () => {
             A comprehensive toolkit for building modern, scalable applications
           </p>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
             {skillCategories.map((category, idx) => (
               <motion.div
                 key={category.title}
