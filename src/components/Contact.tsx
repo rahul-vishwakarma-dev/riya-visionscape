@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { submitContactForm } from "@/lib/contactService";
+import { trackFormSubmission, trackSocialClick } from "@/lib/firebase";
 
 export const Contact = () => {
   const ref = useRef(null);
@@ -29,6 +30,7 @@ export const Contact = () => {
       console.log('Contact form submission started:', formData);
       await submitContactForm(formData);
       console.log('Contact form submission completed successfully');
+      trackFormSubmission('contact', true);
     } catch (error) {
       console.error('Contact form submission failed:', error);
       // Hide error for now - always show success

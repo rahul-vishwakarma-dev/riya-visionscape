@@ -4,6 +4,7 @@ import { ArrowDown, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroBackground from "@/assets/hero-bg.jpg";
 import profileImage from "@/assets/profile.jpg";
+import { trackButtonClick, trackDownload } from "@/lib/firebase";
 
 const roles = [
   "Senior .NET Full Stack Developer",
@@ -47,6 +48,8 @@ export const Hero = () => {
   };
 
   const downloadResume = () => {
+    trackDownload('Riya_Tiwari_Resume.pdf', 'pdf');
+    trackButtonClick('Download Resume', 'Hero Section');
     const link = document.createElement('a');
     link.href = '/R2_Resume.pdf';
     link.download = 'Riya_Tiwari_Resume.pdf';
@@ -117,7 +120,10 @@ export const Hero = () => {
             <Button
               size="lg"
               className="bg-primary hover:bg-primary/90 text-primary-foreground glow-border-primary"
-              onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
+              onClick={() => {
+                trackButtonClick('View My Work', 'Hero Section');
+                document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+              }}
             >
               View My Work
             </Button>
@@ -125,7 +131,10 @@ export const Hero = () => {
               size="lg"
               variant="outline"
               className="border-primary text-primary hover:bg-primary/10"
-              onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+              onClick={() => {
+                trackButtonClick('Get In Touch', 'Hero Section');
+                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+              }}
             >
               Get In Touch
             </Button>
