@@ -1,11 +1,14 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { ExternalLink, Github } from "lucide-react";
+import { ExternalLink, Github, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
+import CountUp from "react-countup";
 
 const projects = [
   {
+    id: "airline-reservation-system",
     title: "Airline Reservation System",
     description: "Built an airline reservation system for booking and managing flights, with an admin panel for efficient data management. Improved booking process and streamlined admin operations.",
     tech: [".NET", "Angular", "C#", "HTML/CSS", "SQL Server"],
@@ -13,6 +16,7 @@ const projects = [
     gradient: "from-cyan-500 to-blue-500"
   },
   {
+    id: "pos-system",
     title: "Point of Sale (POS) System",
     description: "Developed a Point of Sale system that serves as a comprehensive solution for managing sales, inventory, and customer data, integrating modules for payment processing, transaction tracking, and inventory control.",
     tech: [".NET", "C#", "VB.NET", "HTML/CSS", "JavaScript"],
@@ -20,6 +24,7 @@ const projects = [
     gradient: "from-purple-500 to-pink-500"
   },
   {
+    id: "real-time-chat-application",
     title: "Real-Time Chat Application",
     description: "Developed a real-time chat application with instant messaging capabilities using WebSocket, ensuring a smooth and responsive user experience.",
     tech: [".NET", "WebSocket", "HTML/CSS", "JavaScript"],
@@ -27,6 +32,7 @@ const projects = [
     gradient: "from-emerald-500 to-teal-500"
   },
   {
+    id: "google-cloud-challenge",
     title: "Google Cloud Challenge Project",
     description: "Participated in Google's 30-day Cloud Challenge, building and deploying scalable applications on Google Cloud, learning advanced cloud functionalities like storage, compute, and data handling.",
     tech: ["Google Cloud Platform", "Firebase"],
@@ -39,6 +45,7 @@ export const Projects = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const navigate = useNavigate();
 
   return (
     <section id="projects" className="py-20 relative">
@@ -52,9 +59,21 @@ export const Projects = () => {
           <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
             Featured <span className="gradient-text">Projects</span>
           </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+          <p className="text-center text-muted-foreground mb-4 max-w-2xl mx-auto">
             Showcasing innovation through real-world solutions
           </p>
+          <div className="text-center mb-12">
+            <div className="text-3xl font-bold gradient-text">
+              {isInView && (
+                <CountUp
+                  start={0}
+                  end={projects.length}
+                  duration={1.5}
+                  suffix=" Projects"
+                />
+              )}
+            </div>
+          </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
             {projects.map((project, idx) => (
@@ -105,9 +124,10 @@ export const Projects = () => {
                       size="sm" 
                       className="bg-primary/10 hover:bg-primary/20 text-primary border-primary/30"
                       variant="outline"
+                      onClick={() => navigate(`/project/${project.id}`)}
                     >
-                      <ExternalLink className="w-4 h-4 mr-2" />
-                      View Demo
+                      <Eye className="w-4 h-4 mr-2" />
+                      View Details
                     </Button>
                     <Button 
                       size="sm" 

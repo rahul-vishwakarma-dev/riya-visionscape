@@ -3,12 +3,16 @@ import { motion } from "framer-motion";
 import { ArrowDown, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroBackground from "@/assets/hero-bg.jpg";
+import profileImage from "@/assets/profile.jpg";
 
 const roles = [
-  ".NET Full Stack Developer",
+  "Senior .NET Full Stack Developer",
   "C# & Angular Expert",
-  "Problem Solver",
-  "Cloud Learner & Innovator"
+  ".NET Core & ASP.NET Specialist",
+  "Entity Framework & SQL Server Expert",
+  "Azure Cloud Developer",
+  "Web API & Microservices Architect",
+  "Problem Solver & Innovator"
 ];
 
 export const Hero = () => {
@@ -74,8 +78,12 @@ export const Hero = () => {
             className="mb-6"
           >
             <div className="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-primary to-secondary p-1 animate-glow-pulse">
-              <div className="w-full h-full rounded-full bg-background flex items-center justify-center text-6xl">
-                👩‍💻
+              <div className="w-full h-full rounded-full overflow-hidden">
+                <img
+                  src={profileImage}
+                  alt="Riya Tiwari"
+                  className="w-full h-full object-cover"
+                />
               </div>
             </div>
           </motion.div>
@@ -104,7 +112,7 @@ export const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.2 }}
-            className="flex gap-4 justify-center flex-wrap"
+            className="flex gap-4 justify-center flex-wrap mb-24 md:mb-0"
           >
             <Button
               size="lg"
@@ -138,7 +146,7 @@ export const Hero = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2, duration: 1 }}
-          className="absolute bottom-16 left-1/2 -translate-x-1/2 cursor-pointer"
+          className="absolute bottom-8 md:bottom-16 left-1/2 -translate-x-1/2 cursor-pointer"
           onClick={scrollToContent}
         >
           <motion.div

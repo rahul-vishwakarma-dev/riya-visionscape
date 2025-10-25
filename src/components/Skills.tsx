@@ -1,65 +1,104 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
+import CountUp from "react-countup";
+import { Link2, Plug } from "lucide-react";
+
+// Import SVG icons
+import csharpIcon from "@/assets/svg/csharp.svg";
+import pythonIcon from "@/assets/svg/python.svg";
+import javascriptIcon from "@/assets/svg/javascript.svg";
+import html5Icon from "@/assets/svg/html5.svg";
+import css3Icon from "@/assets/svg/css3.svg";
+import angularIcon from "@/assets/svg/angular.svg";
+import jqueryIcon from "@/assets/svg/jquery.svg";
+import bootstrapIcon from "@/assets/svg/bootstrap.svg";
+import tailwindcssIcon from "@/assets/svg/tailwindcss.svg";
+import dotnetIcon from "@/assets/svg/dotnet.svg";
+import sqlserverIcon from "@/assets/svg/sqlserver.svg";
+import mysqlIcon from "@/assets/svg/mysql.svg";
+import sqliteIcon from "@/assets/svg/sqlite.svg";
+import mongodbIcon from "@/assets/svg/mongodb.svg";
+import redisIcon from "@/assets/svg/redis.svg";
+import gitIcon from "@/assets/svg/git.svg";
+import visualstudioIcon from "@/assets/svg/visualstudio.svg";
+import azureIcon from "@/assets/svg/azure.svg";
+import dockerIcon from "@/assets/svg/docker.svg";
+import jiraIcon from "@/assets/svg/jira.svg";
+import jsonIcon from "@/assets/svg/json.svg";
+
+// Icon mapping for tech stack
+const IconComponent = ({ iconPath, isLucide, className }: { iconPath?: string; isLucide?: string; className?: string }) => {
+  if (isLucide === "plug") {
+    return <Plug className={className} />;
+  }
+  if (isLucide === "link") {
+    return <Link2 className={className} />;
+  }
+  if (iconPath) {
+    return <img src={iconPath} alt="icon" className={className} />;
+  }
+  return null;
+};
 
 // Tech stack with proper visual representation
 const skillCategories = [
   {
     title: "Programming Languages",
     skills: [
-      { name: "C#", icon: "©️", color: "text-green-600" },
-      { name: "VB.NET", icon: "📝", color: "text-blue-500" },
-      { name: "Python", icon: "🐍", color: "text-yellow-500" },
-      { name: "JavaScript", icon: "⚡", color: "text-yellow-500" },
+      { name: "C#", iconPath: csharpIcon },
+      { name: "VB.NET", iconPath: dotnetIcon },
+      { name: "Python", iconPath: pythonIcon },
+      { name: "JavaScript", iconPath: javascriptIcon },
     ]
   },
   {
     title: "Web Development",
     skills: [
-      { name: "HTML", icon: "🌐", color: "text-orange-500" },
-      { name: "CSS", icon: "🎨", color: "text-blue-500" },
-      { name: "JavaScript", icon: "⚡", color: "text-yellow-500" },
-      { name: "Angular", icon: "⚡", color: "text-red-500" },
-      { name: "jQuery", icon: "💫", color: "text-cyan-500" },
-      { name: "Bootstrap", icon: "🅱️", color: "text-purple-600" },
-      { name: "TailwindCSS", icon: "🎯", color: "text-cyan-400" },
+      { name: "HTML", iconPath: html5Icon },
+      { name: "CSS", iconPath: css3Icon },
+      { name: "JavaScript", iconPath: javascriptIcon },
+      { name: "Angular", iconPath: angularIcon },
+      { name: "jQuery", iconPath: jqueryIcon },
+      { name: "Bootstrap", iconPath: bootstrapIcon },
+      { name: "TailwindCSS", iconPath: tailwindcssIcon },
     ]
   },
   {
     title: "Frameworks",
     skills: [
-      { name: ".NET MVC", icon: "🔷", color: "text-purple-600" },
-      { name: "ASP.NET", icon: "🌐", color: "text-blue-600" },
-      { name: "ASP.NET Core", icon: "🔷", color: "text-purple-600" },
+      { name: ".NET MVC", iconPath: dotnetIcon },
+      { name: "ASP.NET", iconPath: dotnetIcon },
+      { name: "ASP.NET Core", iconPath: dotnetIcon },
     ]
   },
   {
     title: "Databases",
     skills: [
-      { name: "SQL Server", icon: "🗄️", color: "text-red-600" },
-      { name: "MySQL", icon: "🐬", color: "text-blue-500" },
-      { name: "SQLite", icon: "🗃️", color: "text-blue-400" },
-      { name: "MongoDB", icon: "🍃", color: "text-green-600" },
-      { name: "RedisDB", icon: "⚡", color: "text-red-500" },
+      { name: "SQL Server", iconPath: sqlserverIcon },
+      { name: "MySQL", iconPath: mysqlIcon },
+      { name: "SQLite", iconPath: sqliteIcon },
+      { name: "MongoDB", iconPath: mongodbIcon },
+      { name: "RedisDB", iconPath: redisIcon },
     ]
   },
   {
     title: "Development Tools",
     skills: [
-      { name: "Git", icon: "📦", color: "text-orange-500" },
-      { name: "Visual Studio", icon: "💻", color: "text-purple-600" },
-      { name: "Azure", icon: "☁️", color: "text-blue-600" },
-      { name: "Docker", icon: "🐳", color: "text-blue-500" },
-      { name: "Jira", icon: "📊", color: "text-blue-600" },
+      { name: "Git", iconPath: gitIcon },
+      { name: "Visual Studio", iconPath: visualstudioIcon },
+      { name: "Azure", iconPath: azureIcon },
+      { name: "Docker", iconPath: dockerIcon },
+      { name: "Jira", iconPath: jiraIcon },
     ]
   },
   {
     title: "APIs & Integrations",
     skills: [
-      { name: "RESTful APIs", icon: "🔌", color: "text-green-500" },
-      { name: "JSON", icon: "📄", color: "text-yellow-500" },
-      { name: "SOAP", icon: "🧼", color: "text-blue-500" },
-      { name: "WebSocket", icon: "🔗", color: "text-yellow-600" },
+      { name: "RESTful APIs", isLucide: "plug" },
+      { name: "JSON", iconPath: jsonIcon },
+      { name: "SOAP", iconPath: jsonIcon },
+      { name: "WebSocket", isLucide: "link" },
     ]
   }
 ];
@@ -93,9 +132,22 @@ export const Skills = () => {
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 className="glass-card p-6 rounded-xl hover:scale-105 transition-transform duration-300"
               >
-                <h3 className="text-xl font-bold mb-6 text-center gradient-text">
-                  {category.title}
-                </h3>
+                <div className="text-center mb-6">
+                  <h3 className="text-xl font-bold gradient-text mb-2">
+                    {category.title}
+                  </h3>
+                  <div className="text-2xl font-bold text-primary">
+                    {isInView && (
+                      <CountUp
+                        start={0}
+                        end={category.skills.length}
+                        duration={1.5}
+                        delay={idx * 0.1}
+                        suffix=" Skills"
+                      />
+                    )}
+                  </div>
+                </div>
                 
                 <div className="grid grid-cols-2 gap-3">
                   {category.skills.map((skill) => (
@@ -106,9 +158,13 @@ export const Skills = () => {
                       transition={{ duration: 0.3 }}
                       className="flex flex-col items-center gap-2 p-3 rounded-lg bg-muted/30 hover:bg-muted/50 border border-border hover:border-primary/50 transition-all group"
                     >
-                      <span className={`text-3xl ${skill.color} group-hover:scale-125 transition-transform`}>
-                        {skill.icon}
-                      </span>
+                      <div className="group-hover:scale-125 transition-transform">
+                        <IconComponent 
+                          iconPath={skill.iconPath} 
+                          isLucide={skill.isLucide}
+                          className="w-8 h-8" 
+                        />
+                      </div>
                       <span className="text-xs font-medium text-center leading-tight">
                         {skill.name}
                       </span>

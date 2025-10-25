@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
+import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore';
 
 const firebaseConfig = {
   apiKey: "AIzaSyAEQ6VWlRzandWx1a4maR2uln85AgQTQzA",
@@ -16,5 +16,9 @@ const app = initializeApp(firebaseConfig);
 
 // Initialize Firestore
 export const db = getFirestore(app);
+
+// Debug: Log Firebase initialization
+console.log('Firebase initialized:', app.name);
+console.log('Firestore database:', db);
 
 export default app;

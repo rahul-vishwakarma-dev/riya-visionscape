@@ -2,7 +2,7 @@
 
 ## 🎯 Project Overview
 
-**Riya Visionscape** is a modern React-based portfolio website showcasing Riya Tiwari's professional journey as a Senior .NET Full Stack Developer. Built with cutting-edge frontend technologies, it features a responsive design with smooth animations and interactive elements.
+**Riya Visionscape** is a modern React-based portfolio website showcasing Riya Tiwari's professional journey as a Senior .NET Full Stack Developer, Entrepreneur, and Tech Innovator. Built with cutting-edge frontend technologies, it features a responsive design with smooth animations and interactive elements.
 
 ### Key Information
 - **Project Type**: Personal Portfolio Website

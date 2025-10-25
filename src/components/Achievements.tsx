@@ -102,7 +102,7 @@ export const Achievements = () => {
             className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mt-16"
           >
             {[
-              { number: 3, suffix: "+", label: "Years Experience" },
+              { number: 2, suffix: "+", label: "Years Experience" },
               { number: 10, suffix: "+", label: "Projects Completed" },
               { number: 5, suffix: "+", label: "Technologies" },
               { number: 100, suffix: "%", label: "Client Satisfaction" }
@@ -119,8 +119,9 @@ export const Achievements = () => {
                       start={0}
                       end={stat.number}
                       duration={2.5}
-                      delay={idx * 0.2}
+                      delay={idx * 0.1}
                       suffix={stat.suffix}
+                      useEasing={true}
                     />
                   )}
                 </motion.div>

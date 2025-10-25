@@ -56,9 +56,15 @@ const Contacted = () => {
   const loadSubmissions = async () => {
     try {
       setLoading(true);
+      console.log('Loading contact submissions...');
       const data = await getContactSubmissions();
-      setSubmissions(data);
+      console.log('Raw contact submissions data:', data);
+      // Filter out project queries (those with projectId) to show only general contact form submissions
+      const contactSubmissions = data.filter(submission => !submission.projectId || submission.projectId.trim() === '');
+      console.log('Filtered contact submissions:', contactSubmissions);
+      setSubmissions(contactSubmissions);
     } catch (error) {
+      console.error('Error loading contact submissions:', error);
       toast({
         title: "Error",
         description: "Failed to load contact submissions",

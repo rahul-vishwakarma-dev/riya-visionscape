@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import profileImage from "@/assets/profile.jpg";
+import secondImage from "@/assets/second.jpg";
 import CountUp from "react-countup";
 
 export const About = () => {
@@ -32,12 +32,13 @@ export const About = () => {
                 <div className="absolute inset-0 bg-gradient-to-br from-primary to-secondary rounded-full blur-2xl opacity-30 animate-pulse-glow" />
                 <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-primary/30 glow-border-primary">
                   <img
-                    src={profileImage}
+                    src={secondImage}
                     alt="Riya Tiwari"
                     className="w-full h-full object-cover"
                   />
                 </div>
               </div>
+              
             </motion.div>
 
             <motion.div
@@ -47,7 +48,7 @@ export const About = () => {
               className="space-y-6"
             >
               <h3 className="text-3xl font-bold">
-                .NET Full Stack Developer
+                Senior .NET Full Stack Developer
               </h3>
               
               <p className="text-lg text-muted-foreground leading-relaxed">
@@ -67,25 +68,25 @@ export const About = () => {
               <div className="grid grid-cols-2 gap-4 pt-4">
                 <div className="glass-card p-4 rounded-lg">
                   <p className="text-3xl font-bold text-primary">
-                    {isInView && <CountUp start={0} end={3} duration={2} suffix="+" />}
+                    {isInView && <CountUp start={0} end={2} duration={2.5} suffix="+" useEasing={true} />}
                   </p>
                   <p className="text-sm text-muted-foreground">Years Experience</p>
                 </div>
                 <div className="glass-card p-4 rounded-lg">
                   <p className="text-3xl font-bold text-secondary">
-                    {isInView && <CountUp start={0} end={10} duration={2} suffix="+" />}
+                    {isInView && <CountUp start={0} end={10} duration={2.5} suffix="+" useEasing={true} />}
                   </p>
                   <p className="text-sm text-muted-foreground">Projects Completed</p>
                 </div>
                 <div className="glass-card p-4 rounded-lg">
                   <p className="text-3xl font-bold text-primary">
-                    {isInView && <CountUp start={0} end={5} duration={2} suffix="+" />}
+                    {isInView && <CountUp start={0} end={5} duration={2.5} suffix="+" useEasing={true} />}
                   </p>
                   <p className="text-sm text-muted-foreground">Technologies</p>
                 </div>
                 <div className="glass-card p-4 rounded-lg">
                   <p className="text-3xl font-bold text-secondary">
-                    {isInView && <CountUp start={0} end={100} duration={2} suffix="%" />}
+                    {isInView && <CountUp start={0} end={100} duration={2.5} suffix="%" useEasing={true} />}
                   </p>
                   <p className="text-sm text-muted-foreground">Dedication</p>
                 </div>

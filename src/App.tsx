@@ -6,6 +6,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
 import Index from "./pages/Index";
 import Contacted from "./pages/Contacted";
+import ProjectDetails from "./pages/ProjectDetails";
+import ProjectQueries from "./pages/ProjectQueries";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -20,6 +22,8 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/contacted" element={<Contacted />} />
+            <Route path="/project/:id" element={<ProjectDetails />} />
+            <Route path="/contacts/projects" element={<ProjectQueries />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

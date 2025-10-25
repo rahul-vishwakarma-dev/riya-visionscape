@@ -16,6 +16,8 @@ export interface ContactFormData {
   subject: string;
   message: string;
   timestamp: Timestamp;
+  projectId?: string;
+  projectTitle?: string;
 }
 
 export interface ContactSubmission extends ContactFormData {
@@ -25,10 +27,12 @@ export interface ContactSubmission extends ContactFormData {
 // Submit contact form
 export const submitContactForm = async (formData: Omit<ContactFormData, 'timestamp'>) => {
   try {
-    const docRef = await addDoc(collection(db, 'contacts'), {
+    console.log('Submitting contact form:', formData);
+    const docRef = await addDoc(collection(db, 'contactSubmissions'), {
       ...formData,
       timestamp: Timestamp.now()
     });
+    console.log('Contact form submitted successfully with ID:', docRef.id);
     return docRef.id;
   } catch (error) {
     console.error('Error submitting contact form:', error);
@@ -39,13 +43,30 @@ export const submitContactForm = async (formData: Omit<ContactFormData, 'timesta
 // Get all contact submissions
 export const getContactSubmissions = async (): Promise<ContactSubmission[]> => {
   try {
-    const q = query(collection(db, 'contacts'), orderBy('timestamp', 'desc'));
+    console.log('Fetching contact submissions...');
+    const q = query(collection(db, 'contactSubmissions'), orderBy('timestamp', 'desc'));
     const querySnapshot = await getDocs(q);
     
-    return querySnapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    })) as ContactSubmission[];
+    console.log('Query snapshot:', querySnapshot);
+    console.log('Number of documents:', querySnapshot.docs.length);
+    
+    const submissions = querySnapshot.docs.map(doc => {
+      const data = doc.data();
+      console.log('Document data:', data);
+      return {
+        id: doc.id,
+        name: data.name || '',
+        email: data.email || '',
+        subject: data.subject || '',
+        message: data.message || '',
+        projectId: data.projectId,
+        projectTitle: data.projectTitle,
+        timestamp: data.timestamp
+      } as ContactSubmission;
+    });
+    
+    console.log('Processed submissions:', submissions);
+    return submissions;
   } catch (error) {
     console.error('Error getting contact submissions:', error);
     throw error;
@@ -55,7 +76,7 @@ export const getContactSubmissions = async (): Promise<ContactSubmission[]> => {
 // Delete contact submission
 export const deleteContactSubmission = async (id: string) => {
   try {
-    await deleteDoc(doc(db, 'contacts', id));
+    await deleteDoc(doc(db, 'contactSubmissions', id));
   } catch (error) {
     console.error('Error deleting contact submission:', error);
     throw error;
@@ -65,7 +86,7 @@ export const deleteContactSubmission = async (id: string) => {
 // Delete multiple contact submissions
 export const deleteMultipleContactSubmissions = async (ids: string[]) => {
   try {
-    const deletePromises = ids.map(id => deleteDoc(doc(db, 'contacts', id)));
+    const deletePromises = ids.map(id => deleteDoc(doc(db, 'contactSubmissions', id)));
     await Promise.all(deletePromises);
   } catch (error) {
     console.error('Error deleting multiple contact submissions:', error);
