@@ -15,7 +15,8 @@ import jqueryIcon from "@/assets/svg/jquery.svg";
 import bootstrapIcon from "@/assets/svg/bootstrap.svg";
 import tailwindcssIcon from "@/assets/svg/tailwindcss.svg";
 import dotnetIcon from "@/assets/svg/dotnet.svg";
-import sqlserverIcon from "@/assets/svg/sqlserver.svg";
+import aspnetIcon from "@/assets/svg/aspnet.svg";
+import sqlserverIcon from "@/assets/svg/mssqlserver.svg";
 import mysqlIcon from "@/assets/svg/mysql.svg";
 import sqliteIcon from "@/assets/svg/sqlite.svg";
 import mongodbIcon from "@/assets/svg/mongodb.svg";
@@ -26,14 +27,20 @@ import azureIcon from "@/assets/svg/azure.svg";
 import dockerIcon from "@/assets/svg/docker.svg";
 import jiraIcon from "@/assets/svg/jira.svg";
 import jsonIcon from "@/assets/svg/json.svg";
+import websocketIcon from "@/assets/svg/websocket.svg";
+import restapiIcon from "@/assets/svg/restapi.svg";
+import reactIcon from "@/assets/svg/react.svg";
 
 // Icon mapping for tech stack
-const IconComponent = ({ iconPath, isLucide, className }: { iconPath?: string; isLucide?: string; className?: string }) => {
+const IconComponent = ({ iconPath, isLucide, emoji, className }: { iconPath?: string; isLucide?: string; emoji?: string; className?: string }) => {
   if (isLucide === "plug") {
     return <Plug className={className} />;
   }
   if (isLucide === "link") {
     return <Link2 className={className} />;
+  }
+  if (emoji) {
+    return <span className="text-4xl">{emoji}</span>;
   }
   if (iconPath) {
     return <img src={iconPath} alt="icon" className={className} />;
@@ -58,6 +65,7 @@ const skillCategories = [
       { name: "HTML", iconPath: html5Icon },
       { name: "CSS", iconPath: css3Icon },
       { name: "JavaScript", iconPath: javascriptIcon },
+      { name: "React", iconPath: reactIcon },
       { name: "Angular", iconPath: angularIcon },
       { name: "jQuery", iconPath: jqueryIcon },
       { name: "Bootstrap", iconPath: bootstrapIcon },
@@ -68,7 +76,7 @@ const skillCategories = [
     title: "Frameworks",
     skills: [
       { name: ".NET MVC", iconPath: dotnetIcon },
-      { name: "ASP.NET", iconPath: dotnetIcon },
+      { name: "ASP.NET", iconPath: aspnetIcon },
       { name: "ASP.NET Core", iconPath: dotnetIcon },
     ]
   },
@@ -95,10 +103,10 @@ const skillCategories = [
   {
     title: "APIs & Integrations",
     skills: [
-      { name: "RESTful APIs", isLucide: "plug" },
+      { name: "RESTful APIs", iconPath: restapiIcon },
       { name: "JSON", iconPath: jsonIcon },
-      { name: "SOAP", iconPath: jsonIcon },
-      { name: "WebSocket", isLucide: "link" },
+      { name: "SOAP", emoji: "🧼" },
+      { name: "WebSocket", iconPath: websocketIcon },
     ]
   }
 ];
@@ -160,8 +168,9 @@ export const Skills = () => {
                     >
                       <div className="group-hover:scale-125 transition-transform">
                         <IconComponent 
-                          iconPath={skill.iconPath} 
-                          isLucide={skill.isLucide}
+                          iconPath={'iconPath' in skill ? skill.iconPath as string : undefined} 
+                          isLucide={'isLucide' in skill ? skill.isLucide as string : undefined}
+                          emoji={'emoji' in skill ? skill.emoji as string : undefined}
                           className="w-8 h-8" 
                         />
                       </div>
