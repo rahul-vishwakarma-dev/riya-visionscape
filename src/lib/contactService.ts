@@ -34,8 +34,20 @@ export const submitContactForm = async (formData: Omit<ContactFormData, 'timesta
     });
     console.log('Contact form submitted successfully with ID:', docRef.id);
     return docRef.id;
-  } catch (error) {
+  } catch (error: any) {
     console.error('Error submitting contact form:', error);
+    
+    // Provide more specific error messages
+    if (error?.code === 'permission-denied') {
+      throw new Error('Permission denied. Please check Firestore security rules.');
+    } else if (error?.code === 'unavailable') {
+      throw new Error('Firestore is unavailable. Please check your internet connection.');
+    } else if (error?.code === 'failed-precondition') {
+      throw new Error('Firestore database not initialized. Please enable Firestore in Firebase Console.');
+    } else if (error?.message?.includes('400') || error?.code === 'invalid-argument') {
+      throw new Error('Invalid request. Please check your Firebase configuration and ensure Firestore is enabled.');
+    }
+    
     throw error;
   }
 };

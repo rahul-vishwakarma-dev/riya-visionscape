@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowDown, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroBackground from "@/assets/hero-bg.jpg";
-import profileImage from "@/assets/profile.jpg";
+import profileImage from "@/assets/profile.jpeg";
 import { trackButtonClick, trackDownload } from "@/lib/firebase";
 
 const roles = [

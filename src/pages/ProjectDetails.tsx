@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { submitProjectQuery } from "@/lib/projectQueryService";
+import { trackProjectQuery, trackProjectView } from "@/lib/firebase";
 
 const projects = [
   {
@@ -184,6 +185,8 @@ export const ProjectDetails = () => {
     const foundProject = projects.find(p => p.id === id);
     if (foundProject) {
       setProject(foundProject);
+      // Track project view
+      trackProjectView(id || '', foundProject.title);
     } else {
       navigate('/');
     }
@@ -200,6 +203,9 @@ export const ProjectDetails = () => {
         projectTitle: project?.title
       });
       
+      // Track project query with analytics
+      trackProjectQuery(id || '', project?.title || '', queryData.email);
+      
       toast({
         title: "Query sent!",
         description: "Thank you for your interest. I'll get back to you soon!",
@@ -207,10 +213,12 @@ export const ProjectDetails = () => {
       
       setQueryData({ name: "", email: "", message: "" });
       setShowQueryModal(false);
-    } catch (error) {
+    } catch (error: any) {
+      console.error('Project query submission failed:', error);
+      const errorMessage = error?.message || 'Failed to send query. Please try again.';
       toast({
         title: "Error",
-        description: "Failed to send query. Please try again.",
+        description: errorMessage,
         variant: "destructive",
       });
     } finally {

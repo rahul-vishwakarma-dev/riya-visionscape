@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 import { 
   Trash2, 
@@ -8,11 +8,30 @@ import {
   Calendar,
   CheckSquare,
   Square,
-  AlertTriangle
+  AlertTriangle,
+  Search,
+  Filter,
+  X
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { 
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { 
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { 
   AlertDialog,
   AlertDialogAction,
@@ -41,12 +60,26 @@ const subjectLabels: Record<string, string> = {
   "other": "Other"
 };
 
+const subjectOptions = [
+  { value: "all", label: "All Subjects" },
+  { value: "job-opportunity", label: "Job Opportunity" },
+  { value: "freelance-project", label: "Freelance Project" },
+  { value: "collaboration", label: "Collaboration" },
+  { value: "technical-consultation", label: "Technical Consultation" },
+  { value: "general-inquiry", label: "General Inquiry" },
+  { value: "other", label: "Other" }
+];
+
 const Contacted = () => {
   const [submissions, setSubmissions] = useState<ContactSubmission[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [showSingleDeleteDialog, setShowSingleDeleteDialog] = useState(false);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [subjectFilter, setSubjectFilter] = useState("all");
   const { toast } = useToast();
 
   useEffect(() => {
@@ -75,11 +108,34 @@ const Contacted = () => {
     }
   };
 
+  // Filter and search submissions
+  const filteredSubmissions = useMemo(() => {
+    let filtered = submissions;
+
+    // Apply subject filter
+    if (subjectFilter !== "all") {
+      filtered = filtered.filter(sub => sub.subject === subjectFilter);
+    }
+
+    // Apply search query
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase();
+      filtered = filtered.filter(sub => 
+        sub.name.toLowerCase().includes(query) ||
+        sub.email.toLowerCase().includes(query) ||
+        (sub.subject && subjectLabels[sub.subject]?.toLowerCase().includes(query)) ||
+        sub.message.toLowerCase().includes(query)
+      );
+    }
+
+    return filtered;
+  }, [submissions, searchQuery, subjectFilter]);
+
   const handleSelectAll = () => {
-    if (selectedIds.length === submissions.length) {
+    if (selectedIds.length === filteredSubmissions.length) {
       setSelectedIds([]);
     } else {
-      setSelectedIds(submissions.map(sub => sub.id));
+      setSelectedIds(filteredSubmissions.map(sub => sub.id));
     }
   };
 
@@ -116,11 +172,15 @@ const Contacted = () => {
     }
   };
 
-  const handleDeleteOne = async (id: string) => {
+  const handleDeleteOne = async () => {
+    if (!deletingId) return;
+
     try {
-      await deleteContactSubmission(id);
-      setSubmissions(prev => prev.filter(sub => sub.id !== id));
-      setSelectedIds(prev => prev.filter(selectedId => selectedId !== id));
+      await deleteContactSubmission(deletingId);
+      setSubmissions(prev => prev.filter(sub => sub.id !== deletingId));
+      setSelectedIds(prev => prev.filter(selectedId => selectedId !== deletingId));
+      setShowSingleDeleteDialog(false);
+      setDeletingId(null);
       
       toast({
         title: "Success",
@@ -133,6 +193,11 @@ const Contacted = () => {
         variant: "destructive",
       });
     }
+  };
+
+  const openDeleteDialog = (id: string) => {
+    setDeletingId(id);
+    setShowSingleDeleteDialog(true);
   };
 
   if (loading) {
@@ -154,7 +219,7 @@ const Contacted = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <div className="flex items-center justify-between mb-8">
+          <div className="flex flex-col gap-6 mb-8">
             <div>
               <h1 className="text-4xl font-bold gradient-text mb-2">
                 Contact Submissions
@@ -163,15 +228,54 @@ const Contacted = () => {
                 Manage all contact form submissions
               </p>
             </div>
-            
-            {submissions.length > 0 && (
+
+            {/* Search and Filter Controls */}
+            <div className="flex flex-col md:flex-row gap-4">
+              <div className="relative flex-1">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
+                <Input
+                  placeholder="Search by name, email, subject, or message..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-10"
+                />
+                {searchQuery && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="absolute right-2 top-1/2 transform -translate-y-1/2 h-6 w-6 p-0"
+                    onClick={() => setSearchQuery("")}
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                )}
+              </div>
+              <div className="flex items-center gap-2">
+                <Filter className="w-4 h-4 text-muted-foreground" />
+                <Select value={subjectFilter} onValueChange={setSubjectFilter}>
+                  <SelectTrigger className="w-[200px]">
+                    <SelectValue placeholder="Filter by subject" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {subjectOptions.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            {filteredSubmissions.length > 0 && (
               <div className="flex items-center gap-4">
                 <Button
                   variant="outline"
                   onClick={handleSelectAll}
                   className="flex items-center gap-2"
                 >
-                  {selectedIds.length === submissions.length ? (
+                  {selectedIds.length === filteredSubmissions.length ? (
                     <CheckSquare className="w-4 h-4" />
                   ) : (
                     <Square className="w-4 h-4" />
@@ -193,82 +297,107 @@ const Contacted = () => {
             )}
           </div>
 
-          {submissions.length === 0 ? (
+          {filteredSubmissions.length === 0 ? (
             <Card className="text-center py-12">
               <CardContent>
                 <MessageSquare className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-                <h3 className="text-xl font-semibold mb-2">No submissions yet</h3>
+                <h3 className="text-xl font-semibold mb-2">
+                  {searchQuery || subjectFilter !== "all" 
+                    ? "No submissions match your filters" 
+                    : "No submissions yet"}
+                </h3>
                 <p className="text-muted-foreground">
-                  Contact form submissions will appear here once people start reaching out.
+                  {searchQuery || subjectFilter !== "all"
+                    ? "Try adjusting your search or filters"
+                    : "Contact form submissions will appear here once people start reaching out."}
                 </p>
               </CardContent>
             </Card>
           ) : (
-            <div className="grid gap-6">
-              {submissions.map((submission) => (
-                <motion.div
-                  key={submission.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <Card className="glass-card">
-                    <CardHeader className="pb-4">
-                      <div className="flex items-start justify-between">
-                        <div className="flex items-center gap-3">
+            <Card>
+              <CardContent className="p-0">
+                <div className="overflow-x-auto">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead className="w-12">
                           <Checkbox
-                            checked={selectedIds.includes(submission.id)}
-                            onCheckedChange={() => handleSelectOne(submission.id)}
+                            checked={selectedIds.length === filteredSubmissions.length && filteredSubmissions.length > 0}
+                            onCheckedChange={handleSelectAll}
                           />
-                          <div>
-                            <CardTitle className="text-lg flex items-center gap-2">
-                              <User className="w-5 h-5 text-primary" />
+                        </TableHead>
+                        <TableHead>Name</TableHead>
+                        <TableHead>Email</TableHead>
+                        <TableHead>Subject</TableHead>
+                        <TableHead>Message</TableHead>
+                        <TableHead>Date</TableHead>
+                        <TableHead className="text-right">Actions</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {filteredSubmissions.map((submission) => (
+                        <TableRow key={submission.id}>
+                          <TableCell>
+                            <Checkbox
+                              checked={selectedIds.includes(submission.id)}
+                              onCheckedChange={() => handleSelectOne(submission.id)}
+                            />
+                          </TableCell>
+                          <TableCell className="font-medium">
+                            <div className="flex items-center gap-2">
+                              <User className="w-4 h-4 text-primary" />
                               {submission.name}
-                            </CardTitle>
-                            <div className="flex items-center gap-4 mt-2 text-sm text-muted-foreground">
-                              <div className="flex items-center gap-1">
-                                <Mail className="w-4 h-4" />
-                                {submission.email}
-                              </div>
-                              <div className="flex items-center gap-1">
-                                <Calendar className="w-4 h-4" />
-                                {format(submission.timestamp.toDate(), 'MMM dd, yyyy HH:mm')}
-                              </div>
                             </div>
-                          </div>
-                        </div>
-                        
-                        <div className="flex items-center gap-2">
-                          <span className="px-3 py-1 text-xs rounded-full bg-primary/10 text-primary border border-primary/20">
-                            {subjectLabels[submission.subject] || submission.subject}
-                          </span>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => handleDeleteOne(submission.id)}
-                            className="text-destructive hover:text-destructive hover:bg-destructive/10"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </Button>
-                        </div>
-                      </div>
-                    </CardHeader>
-                    
-                    <CardContent>
-                      <div className="flex items-start gap-2">
-                        <MessageSquare className="w-4 h-4 text-primary mt-1 flex-shrink-0" />
-                        <p className="text-sm leading-relaxed">{submission.message}</p>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
+                          </TableCell>
+                          <TableCell>
+                            <div className="flex items-center gap-2">
+                              <Mail className="w-4 h-4 text-muted-foreground" />
+                              <a 
+                                href={`mailto:${submission.email}`}
+                                className="text-primary hover:underline"
+                              >
+                                {submission.email}
+                              </a>
+                            </div>
+                          </TableCell>
+                          <TableCell>
+                            <span className="px-2 py-1 text-xs rounded-full bg-primary/10 text-primary border border-primary/20">
+                              {subjectLabels[submission.subject] || submission.subject}
+                            </span>
+                          </TableCell>
+                          <TableCell className="max-w-md">
+                            <p className="truncate text-sm text-muted-foreground">
+                              {submission.message}
+                            </p>
+                          </TableCell>
+                          <TableCell>
+                            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                              <Calendar className="w-4 h-4" />
+                              {format(submission.timestamp.toDate(), 'MMM dd, yyyy HH:mm')}
+                            </div>
+                          </TableCell>
+                          <TableCell className="text-right">
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => openDeleteDialog(submission.id)}
+                              className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </Button>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+              </CardContent>
+            </Card>
           )}
         </motion.div>
       </div>
 
-      {/* Delete Confirmation Dialog */}
+      {/* Bulk Delete Confirmation Dialog */}
       <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -289,6 +418,31 @@ const Contacted = () => {
               className="bg-destructive hover:bg-destructive/90"
             >
               {deleting ? "Deleting..." : "Delete"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      {/* Single Delete Confirmation Dialog */}
+      <AlertDialog open={showSingleDeleteDialog} onOpenChange={setShowSingleDeleteDialog}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2">
+              <AlertTriangle className="w-5 h-5 text-destructive" />
+              Confirm Deletion
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              Are you sure you want to delete this submission? 
+              This action cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel onClick={() => setDeletingId(null)}>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={handleDeleteOne}
+              className="bg-destructive hover:bg-destructive/90"
+            >
+              Delete
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

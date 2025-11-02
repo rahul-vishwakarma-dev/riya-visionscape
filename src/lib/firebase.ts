@@ -3,13 +3,13 @@ import { getFirestore } from 'firebase/firestore';
 import { getAnalytics, logEvent, Analytics } from 'firebase/analytics';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDFGIKKUKt1swYQHOsTmF3EzjGdm9Wc9eU",
-  authDomain: "riya-portfolio-analytics.firebaseapp.com",
-  projectId: "riya-portfolio-analytics",
-  storageBucket: "riya-portfolio-analytics.firebasestorage.app",
-  messagingSenderId: "789939322935",
-  appId: "1:789939322935:web:13c1a0403801536a77bfb2",
-  measurementId: "G-JMC0VDVED8"
+  apiKey: "AIzaSyB0l_0YFzQb9OAnP1QaDcXRhkOB3DHBwto",
+  authDomain: "mynewportfolio-7fccb.firebaseapp.com",
+  projectId: "mynewportfolio-7fccb",
+  storageBucket: "mynewportfolio-7fccb.firebasestorage.app",
+  messagingSenderId: "963001882923",
+  appId: "1:963001882923:web:67737b47b98af588688d6e",
+  measurementId: "G-YL78WJVYPN"
 };
 
 // Initialize Firebase
@@ -17,6 +17,19 @@ const app = initializeApp(firebaseConfig);
 
 // Initialize Firestore
 export const db = getFirestore(app);
+
+// Test Firestore connection
+export const testFirestoreConnection = async () => {
+  try {
+    const { collection, getDocs } = await import('firebase/firestore');
+    const testCollection = collection(db, '_test');
+    await getDocs(testCollection);
+    return true;
+  } catch (error) {
+    console.error('Firestore connection test failed:', error);
+    return false;
+  }
+};
 
 // Initialize Analytics
 let analytics: Analytics | null = null;
@@ -109,6 +122,58 @@ export const trackUserEngagement = (action: string, value?: number) => {
     logEvent(analytics, 'user_engagement', {
       engagement_action: action,
       engagement_value: value,
+      timestamp: new Date().toISOString(),
+    });
+  }
+};
+
+// Get user demographics from browser/device
+const getUserDemographics = () => {
+  if (typeof window === 'undefined') return {};
+  
+  return {
+    user_agent: navigator.userAgent,
+    language: navigator.language,
+    platform: navigator.platform,
+    screen_width: window.screen.width,
+    screen_height: window.screen.height,
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    referrer: document.referrer || 'direct',
+  };
+};
+
+// Enhanced project query tracking with user demographics
+export const trackProjectQuery = (projectId: string, projectTitle: string, userEmail?: string) => {
+  if (analytics) {
+    logEvent(analytics, 'project_query', {
+      project_id: projectId,
+      project_title: projectTitle,
+      user_email: userEmail || 'anonymous',
+      ...getUserDemographics(),
+      timestamp: new Date().toISOString(),
+    });
+  }
+};
+
+// Enhanced contact form submission tracking with demographics
+export const trackContactSubmission = (formType: string, success: boolean, userEmail?: string, subject?: string) => {
+  if (analytics) {
+    logEvent(analytics, 'contact_submission', {
+      form_type: formType,
+      success: success,
+      user_email: userEmail || 'anonymous',
+      subject: subject || 'none',
+      ...getUserDemographics(),
+      timestamp: new Date().toISOString(),
+    });
+  }
+};
+
+// Track user session start with demographics
+export const trackSessionStart = () => {
+  if (analytics) {
+    logEvent(analytics, 'session_start', {
+      ...getUserDemographics(),
       timestamp: new Date().toISOString(),
     });
   }
