@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Only the admin account (karmarahul67@gmail.com) can read or change data.
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == 'cDb3iEeF8cPA2jBPugVUQxB3nDz2';
+    }
+
+    function str(field, max) {
+      return !(field in request.resource.data)
+        || request.resource.data[field] == null
+        || (request.resource.data[field] is string && request.resource.data[field].size() <= max);
+    }
+
+    // Visitors may only add documents, with the expected fields and sizes.
+    match /contactSubmissions/{id} {
+      allow read, update, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'subject', 'message', 'timestamp', 'projectId', 'projectTitle'])
+        && str('name', 200) && str('email', 200) && str('subject', 300) && str('message', 5000);
+    }
+
+    match /projectQueries/{id} {
+      allow read, update, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'message', 'projectId', 'projectTitle', 'timestamp'])
+        && str('name', 200) && str('email', 200) && str('message', 5000);
+    }
+
+    match /sessions/{id} {
+      allow read, update, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['vid', 'returning', 'startedAt', 'landing', 'source', 'referrer', 'device', 'os', 'browser', 'screen', 'language', 'timezone'])
+        && request.resource.data.size() <= 12;
+    }
+
+    match /pageviews/{id} {
+      allow read, update, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['sid', 'vid', 'path', 'title', 'enteredAt', 'durationMs', 'maxScroll'])
+        && str('path', 500) && str('title', 500);
+    }
+
+    match /events/{id} {
+      allow read, update, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['sid', 'vid', 'name', 'label', 'path', 'at'])
+        && str('name', 100) && str('label', 500) && str('path', 500);
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

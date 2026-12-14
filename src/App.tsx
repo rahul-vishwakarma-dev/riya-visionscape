@@ -2,7 +2,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { Toaster as Sonner } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { HelmetProvider } from 'react-helmet-async';
 import { lazy, Suspense, useEffect } from 'react';
@@ -13,14 +13,14 @@ import MobileBottomNav from '@/components/MobileBottomNav';
 import SEO from '@/components/SEO';
 import SpotlightOverlay, { useSpotlight } from '@/components/SpotlightSearch';
 import AIChatbot from '@/components/AIChatbot';
+import { trackPage } from '@/lib/insights';
 
 const HomePage = lazy(() => import('@/pages/HomePage'));
 const AboutPage = lazy(() => import('@/pages/AboutPage'));
 const JourneyPage = lazy(() => import('@/pages/JourneyPage'));
 const WorkPage = lazy(() => import('@/pages/WorkPage'));
 const ContactPage = lazy(() => import('@/pages/ContactPage'));
-const ContactedPage = lazy(() => import('@/pages/Contacted'));
-const ProjectQueriesPage = lazy(() => import('@/pages/ProjectQueries'));
+const AdminAccessPage = lazy(() => import('@/pages/AdminAccess'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 const ProjectDetail = lazy(() => import('@/pages/ProjectDetail'));
 const ResumePage = lazy(() => import('@/pages/ResumePage'));
@@ -34,6 +34,11 @@ function AnimatedRoutes() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [location.pathname]);
+
+  // first-party visit insights (see lib/insights.ts)
+  useEffect(() => {
+    trackPage(location.pathname + location.search);
+  }, [location.pathname, location.search]);
 
   return (
     <AnimatePresence mode="wait">
@@ -50,8 +55,9 @@ function AnimatedRoutes() {
           <Route path="/journey" element={<JourneyPage />} />
           <Route path="/work" element={<WorkPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/contacted" element={<ContactedPage />} />
-          <Route path="/project/contacted" element={<ProjectQueriesPage />} />
+          <Route path="/admin/access" element={<AdminAccessPage />} />
+          <Route path="/contacted" element={<Navigate to="/admin/access" replace />} />
+          <Route path="/project/contacted" element={<Navigate to="/admin/access" replace />} />
           <Route path="/project/:projectId" element={<ProjectDetail />} />
           <Route path="/resume" element={<ResumePage />} />
           <Route path="*" element={<NotFound />} />

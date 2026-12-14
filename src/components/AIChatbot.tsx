@@ -13,6 +13,7 @@ import {
 import { projectsData, experienceData } from '@/data/resume-data';
 import { runAgent, summarize, type ChatAction } from '@/lib/chat-agent';
 import { highlightSection } from '@/lib/ai-highlight';
+import { trackEvent } from '@/lib/insights';
 
 function getGreeting(): string {
   const h = new Date().getHours();
@@ -194,6 +195,7 @@ export default function AIChatbot() {
 
   const handleOpen = useCallback(() => {
     setIsOpen(true);
+    trackEvent('chat_open');
     setPeek(null);
     if (!hasGreeted) {
       const greeting = getGreeting();
@@ -225,6 +227,7 @@ export default function AIChatbot() {
     setMessages((prev) => [...prev, userMsg]);
     setInput('');
     setIsLoading(true);
+    trackEvent('chat_message', text.slice(0, 300));
 
     try {
       const apiMessages = getMessagesForApi();

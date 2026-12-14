@@ -18,6 +18,7 @@ import {
   FileText,
 } from 'lucide-react';
 import { contactInfo } from '@/data/resume-data';
+import { trackEvent } from '@/lib/insights';
 
 const tabs = [
   { icon: Home, label: 'Home', to: '/' },
@@ -229,7 +230,7 @@ const MobileBottomNav = ({ onSearchOpen }: MobileBottomNavProps) => {
                   <a
                     key={label}
                     href={href}
-                    {...(download ? { download: 'Riya_Tiwari_Resume.pdf' } : {})}
+                    {...(download ? { download: 'Riya_Tiwari_Resume.pdf', onClick: () => trackEvent('resume_download', 'mobile menu') } : {})}
                     {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     className="ios-tab-label flex flex-col items-center gap-1.5 py-3 rounded-[18px] bg-foreground/[0.06] active:bg-foreground/10"
                   >

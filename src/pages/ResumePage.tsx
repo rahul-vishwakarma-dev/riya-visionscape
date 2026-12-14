@@ -1,6 +1,7 @@
 import { Download, ExternalLink, MapPin } from 'lucide-react';
 import PageShell from '@/components/PageShell';
 import { contactInfo } from '@/data/resume-data';
+import { trackEvent } from '@/lib/insights';
 
 const RESUME_PDF = '/resume.pdf';
 const DOWNLOAD_NAME = 'Riya_Tiwari_Resume.pdf';
@@ -28,7 +29,7 @@ const ResumePage = () => {
             >
               <ExternalLink className="h-4 w-4" /> <span className="hidden sm:inline">Open PDF</span><span className="sm:hidden">PDF</span>
             </a>
-            <a href={RESUME_PDF} download={DOWNLOAD_NAME} className="btn-primary-premium h-10 px-4 rounded-full inline-flex items-center gap-2 text-sm">
+            <a href={RESUME_PDF} download={DOWNLOAD_NAME} onClick={() => trackEvent('resume_download', 'resume page')} className="btn-primary-premium h-10 px-4 rounded-full inline-flex items-center gap-2 text-sm">
               <Download className="h-4 w-4" /> Download
             </a>
           </div>
