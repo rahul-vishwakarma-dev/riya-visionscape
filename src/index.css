@@ -1,94 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Senior Developer Portfolio - Refined Design System */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 223 47% 8%;
+    /* Dark theme (default) - deep slate, electric blue, violet */
+    --background: 222 47% 6%;        /* #0A0F1E */
+    --ios-tint: 211 100% 58%;        /* iOS system blue (dark) */
+    --foreground: 210 40% 98%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 223 47% 8%;
+    --card: 222 40% 10%;             /* #111827 */
+    --card-foreground: 210 40% 98%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 223 47% 8%;
+    --popover: 222 40% 10%;
+    --popover-foreground: 210 40% 98%;
 
-    --primary: 189 97% 60%;
-    --primary-foreground: 223 47% 8%;
-    --primary-glow: 189 97% 75%;
+    --primary: 217 91% 60%;          /* #3B82F6 electric blue */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 217 91% 70%;
 
-    --secondary: 271 81% 65%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 262 83% 65%;        /* #9C6FFF violet */
+    --secondary-foreground: 0 0% 100%;
+    --secondary-glow: 262 83% 75%;
 
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
+    --tertiary: 160 84% 45%;         /* emerald accent */
+    --tertiary-glow: 160 84% 55%;
 
-    --accent: 271 91% 75%;
-    --accent-foreground: 223 47% 8%;
+    --accent: 222 30% 14%;
+    --accent-foreground: 210 40% 98%;
+    --accent-glow: 222 30% 22%;
 
-    --destructive: 0 84.2% 60.2%;
+    --muted: 222 30% 13%;
+    --muted-foreground: 215 20% 65%;
+
+    --destructive: 0 72% 55%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 189 97% 60%;
+    --border: 222 30% 18%;
+    --input: 222 30% 14%;
+    --ring: 217 91% 60%;
 
     --radius: 1rem;
 
-    /* Custom gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(189 97% 60%), hsl(271 81% 65%));
-    --gradient-glow: linear-gradient(135deg, hsl(189 97% 60% / 0.2), hsl(271 81% 65% / 0.2));
-    --gradient-radial: radial-gradient(circle at top, hsl(189 97% 60% / 0.08), transparent 50%);
-    
-    /* Shadows & glows */
-    --glow-primary: 0 0 30px hsl(189 97% 60% / 0.4), 0 0 60px hsl(189 97% 60% / 0.2);
-    --glow-secondary: 0 0 30px hsl(271 81% 65% / 0.4), 0 0 60px hsl(271 81% 65% / 0.2);
-    --shadow-card: 0 10px 40px hsl(223 47% 4% / 0.1);
-    --shadow-elevated: 0 20px 60px hsl(223 47% 4% / 0.15);
-    
-    /* Animations */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --hero-bg: 222 47% 6%;
+    --section-bg: 222 47% 5%;
+    --glass-bg: 222 40% 10%;
+    --glass-border: 222 30% 20%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--tertiary)));
+    --gradient-hero: radial-gradient(ellipse at center, hsl(var(--hero-bg)), hsl(222 47% 3%));
+    --gradient-glass: linear-gradient(135deg,
+      hsla(222, 40%, 10%, 0.6),
+      hsla(222, 40%, 8%, 0.3)
+    );
+
+    --shadow-glow: 0 0 60px hsla(var(--primary), 0.25);
+    --shadow-glow-violet: 0 0 60px hsla(var(--secondary), 0.22);
+    --shadow-card: 0 30px 80px hsla(0, 0%, 0%, 0.5);
+    --shadow-glass: 0 8px 32px hsla(0, 0%, 0%, 0.5);
+
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   }
 
-  .dark {
-    --background: 223 47% 8%;
-    --foreground: 210 40% 98%;
+  .light {
+    --background: 210 40% 99%;       /* near white with blue tint */
+    --ios-tint: 211 100% 50%;        /* iOS system blue (light) */
+    --foreground: 222 47% 8%;
 
-    --card: 223 39% 12%;
-    --card-foreground: 210 40% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 8%;
 
-    --popover: 223 39% 12%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 8%;
 
-    --primary: 189 97% 60%;
-    --primary-foreground: 223 47% 8%;
-    --primary-glow: 189 97% 75%;
+    --primary: 217 91% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 217 91% 45%;
 
-    --secondary: 271 81% 65%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 262 83% 58%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-glow: 262 83% 48%;
 
-    --muted: 223 27% 18%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --tertiary: 160 84% 39%;
+    --tertiary-glow: 160 84% 49%;
 
-    --accent: 271 91% 75%;
-    --accent-foreground: 223 47% 8%;
+    --accent: 214 32% 94%;
+    --accent-foreground: 222 47% 8%;
+    --accent-glow: 214 32% 88%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --muted: 214 32% 95%;
+    --muted-foreground: 215 16% 42%;
 
-    --border: 223 27% 25%;
-    --input: 223 27% 20%;
-    --ring: 189 97% 60%;
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
 
-    /* Custom gradients */
-    --gradient-radial: radial-gradient(circle at top, hsl(189 97% 60% / 0.15), transparent 50%);
-    --shadow-card: 0 10px 40px hsl(223 47% 4% / 0.5);
-    --shadow-elevated: 0 20px 60px hsl(223 47% 4% / 0.7);
+    --border: 214 32% 90%;
+    --input: 214 32% 94%;
+    --ring: 217 91% 55%;
+
+    --hero-bg: 210 40% 99%;
+    --section-bg: 214 32% 97%;
+    --glass-bg: 0 0% 100%;
+    --glass-border: 214 32% 90%;
+
+    --gradient-hero: radial-gradient(ellipse at center, hsl(var(--hero-bg)), hsl(214 32% 95%));
+    --gradient-glass: linear-gradient(135deg,
+      hsla(0, 0%, 100%, 0.9),
+      hsla(0, 0%, 100%, 0.65)
+    );
+
+    --shadow-glow: 0 0 40px hsla(var(--primary), 0.18);
+    --shadow-glow-violet: 0 0 40px hsla(var(--secondary), 0.18);
+    --shadow-card: 0 20px 60px hsla(222, 47%, 8%, 0.08);
+    --shadow-glass: 0 8px 32px hsla(222, 47%, 8%, 0.06);
   }
 }
 
@@ -98,68 +128,601 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
-    background-image: var(--gradient-radial);
+    @apply bg-background text-foreground font-body antialiased overflow-x-hidden;
+    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    /* overflow-x: clip doesn't create a scroll container the way overflow-x: hidden does,
+       so vertical scrolling (including iOS momentum scroll) stays unaffected.
+       Fallback to hidden for older browsers that don't support clip. */
+    overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-overflow-scrolling: touch;
+    /* Smooth global theme transition */
+    transition:
+      background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      color 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Ease theme color shifts on common surfaces without blocking fast animations */
+  .glass,
+  .glass-strong,
+  .btn-primary-premium,
+  button,
+  input,
+  textarea,
+  select,
+  a {
+    transition-property: background-color, border-color, color, box-shadow, fill, stroke;
+    transition-duration: 0.35s;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* View transition polish for the circular theme-toggle reveal */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(root) { z-index: 1; }
+  ::view-transition-new(root) { z-index: 2; }
+
+  /* Noise overlay for tactile feel */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  ::selection {
+    background: hsla(var(--primary), 0.35);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer components {
+  /* Clip horizontal overflow without breaking vertical scroll on iOS Safari.
+     `overflow-x: clip` is specifically designed NOT to establish a scroll container,
+     unlike `overflow-x: hidden` which kills momentum scroll on iOS. */
+  .clip-x {
+    overflow-x: hidden; /* fallback for Safari < 16 */
+    overflow-x: clip;
+    overflow-clip-margin: 0;
+  }
+
+  /* Hide scrollbar utility */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Theme-aware terminal */
+  .terminal-frame {
+    /* Light mode: soft white with a gentle purple wash */
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(250,247,255,0.98) 100%);
+    border: 1px solid hsla(260, 40%, 85%, 0.7);
+    box-shadow:
+      0 30px 80px -25px hsla(260, 60%, 55%, 0.28),
+      0 8px 24px -12px hsla(260, 60%, 55%, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+  .terminal-chrome {
+    background: linear-gradient(180deg, hsla(260, 35%, 96%, 0.95), hsla(260, 35%, 94%, 0.85));
+    border-color: hsla(260, 30%, 85%, 0.6);
+  }
+  .terminal-chrome-title {
+    color: hsl(260, 20%, 45%);
+  }
+  .terminal-body {
+    background:
+      radial-gradient(1200px 400px at 10% 0%, hsla(260, 80%, 85%, 0.18), transparent 60%),
+      radial-gradient(900px 300px at 100% 100%, hsla(290, 80%, 85%, 0.14), transparent 60%),
+      #ffffff;
+    color: hsl(260, 25%, 18%);
+  }
+
+  /* Dark mode terminal - keeps the deep, inky look */
+  .dark .terminal-frame {
+    background: rgba(11, 13, 18, 0.98);
+    border: 1px solid hsla(240, 20%, 30%, 0.5);
+    box-shadow:
+      0 30px 80px -10px rgba(0, 0, 0, 0.6),
+      0 0 0 1px rgba(255, 255, 255, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  .dark .terminal-chrome {
+    background: rgba(0, 0, 0, 0.35);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+  .dark .terminal-chrome-title {
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .dark .terminal-body {
+    background:
+      radial-gradient(1200px 400px at 10% 0%, hsla(260, 90%, 55%, 0.08), transparent 60%),
+      radial-gradient(900px 300px at 100% 100%, hsla(200, 90%, 55%, 0.06), transparent 60%),
+      #0b0d12;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  /* Glass morphism - refined */
+  .glass {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass-strong {
+    background: hsla(var(--glass-bg), 0.85);
+    backdrop-filter: blur(32px) saturate(180%);
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Animated mesh gradient background */
+  .animated-bg {
+    background: var(--gradient-hero);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .animated-bg::before {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    background:
+      radial-gradient(circle at 20% 30%, hsla(var(--primary), 0.15), transparent 50%),
+      radial-gradient(circle at 80% 70%, hsla(var(--secondary), 0.12), transparent 50%),
+      radial-gradient(circle at 50% 90%, hsla(var(--tertiary), 0.08), transparent 50%);
+    animation: aurora 22s ease-in-out infinite;
+    filter: blur(40px);
+  }
+
+  /* Grid overlay - developer aesthetic */
+  .grid-overlay {
+    background-image:
+      linear-gradient(hsla(var(--foreground), 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, hsla(var(--foreground), 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+  }
+
+  .dot-overlay {
+    background-image: radial-gradient(hsla(var(--foreground), 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+
+  /* Text gradients */
+  .text-gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .text-gradient-secondary {
+    background: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--tertiary)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .text-gradient-soft {
+    background: linear-gradient(180deg, hsl(var(--foreground)), hsla(var(--foreground), 0.6));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Buttons - premium feel */
+  .btn-primary-premium {
+    @apply relative overflow-hidden inline-flex items-center justify-center gap-2 font-medium transition-all duration-300;
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 8px 32px hsla(var(--primary), 0.35);
+  }
+
+  .btn-primary-premium::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--primary)));
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .btn-primary-premium:hover::before {
+    opacity: 1;
+  }
+
+  .btn-primary-premium > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-primary-premium:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px hsla(var(--primary), 0.5);
+  }
+
+  /* Gradient border card */
+  .gradient-border {
+    position: relative;
+    background: hsl(var(--card));
+    border-radius: var(--radius);
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, hsla(var(--primary), 0.4), hsla(var(--secondary), 0.4), transparent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Subtle shine */
+  .shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shine::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      hsla(var(--foreground), 0.08) 50%,
+      transparent 70%
+    );
+    transition: left 0.8s;
+  }
+
+  .shine:hover::after {
+    left: 100%;
+  }
+
+  /* Cursor-following glow used by SpotlightCard */
+  .spotlight-glow {
+    background: radial-gradient(
+      420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      hsla(var(--primary), 0.14),
+      transparent 45%
+    );
+  }
+
+  /* Animated gradient border (conic beam rotating behind a 1px gap) */
+  .border-beam {
+    padding: 1px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .border-beam::before {
+    content: '';
+    position: absolute;
+    inset: -150%;
+    z-index: -1;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg 250deg,
+      hsl(var(--primary)) 300deg,
+      hsl(var(--secondary)) 340deg,
+      transparent 360deg
+    );
+    animation: beam-spin 7s linear infinite;
+  }
+  .border-beam > div {
+    background: hsl(var(--card));
+    border-color: hsl(var(--border) / 0.4);
+  }
+  @keyframes beam-spin {
+    to { transform: rotate(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .border-beam::before { animation: none; }
+  }
+
+  /* Marquee animation for tech stack */
+  .marquee {
+    display: flex;
+    gap: 2rem;
+    animation: marquee 40s linear infinite;
+    width: fit-content;
+  }
+
+  .marquee-wrapper:hover .marquee {
+    animation-play-state: paused;
+  }
+
+  /* Pulse dot */
+  .pulse-dot {
+    position: relative;
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: hsl(var(--tertiary));
+  }
+
+  .pulse-dot::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: hsl(var(--tertiary));
+    opacity: 0.4;
+    animation: pulse-ring 2s ease-out infinite;
   }
 }
 
 @layer utilities {
-  .glow-text-primary {
-    text-shadow: var(--glow-primary);
-  }
-  
-  .glow-text-secondary {
-    text-shadow: var(--glow-secondary);
-  }
-  
-  .glow-border-primary {
-    box-shadow: 0 0 20px hsl(189 97% 60% / 0.5);
-  }
-  
-  .glow-border-secondary {
-    box-shadow: 0 0 20px hsl(271 81% 65% / 0.5);
-  }
-  
-  .gradient-text {
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  
-  .glass-card {
-    background: hsl(var(--card) / 0.6);
-    backdrop-filter: blur(12px);
-    border: 1px solid hsl(var(--border) / 0.5);
+  .animate-aurora {
+    animation: aurora 22s ease-in-out infinite;
   }
 
-  .dark .glass-card {
-    background: hsl(223 39% 12% / 0.6);
+  .animate-float-slow {
+    animation: float-slow 8s ease-in-out infinite;
   }
-  
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
+
+  .animate-gradient-x {
+    background-size: 300% 300%;
+    animation: gradient-x 8s ease infinite;
   }
-  
-  @keyframes float {
-    0%, 100% {
-      transform: translateY(0px);
-    }
-    50% {
-      transform: translateY(-20px);
-    }
+
+  .animate-blink {
+    animation: blink 1s step-end infinite;
   }
-  
-  .animate-pulse-glow {
-    animation: pulse-glow 2s ease-in-out infinite;
+
+  .animate-scroll-down {
+    animation: scroll-down 2s ease-in-out infinite;
   }
-  
-  @keyframes pulse-glow {
-    0%, 100% {
-      box-shadow: 0 0 20px hsl(189 97% 60% / 0.3);
-    }
-    50% {
-      box-shadow: 0 0 40px hsl(189 97% 60% / 0.6);
-    }
+
+  /* Keyframes */
+  @keyframes aurora {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(5%, -5%) rotate(3deg); }
+    66% { transform: translate(-5%, 5%) rotate(-3deg); }
   }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-16px) rotate(1deg); }
+  }
+
+  @keyframes gradient-x {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes pulse-ring {
+    0% { transform: scale(0.8); opacity: 0.5; }
+    100% { transform: scale(2); opacity: 0; }
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  @keyframes scroll-down {
+    0% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(8px); opacity: 0.6; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in { animation: fade-in 0.8s ease-out forwards; }
+  .animate-slide-up { animation: slide-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+  /* Scroll reveal */
+  .scroll-animate {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .scroll-animate.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 10px;
+    border: 2px solid hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsla(var(--primary), 0.6);
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(hsla(var(--foreground), 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, hsla(var(--foreground), 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .mask-fade-bottom {
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+
+  .bg-noise-dark {
+    background-color: hsl(var(--background));
+    background-image:
+      radial-gradient(circle at 20% 20%, hsla(var(--primary), 0.12), transparent 45%),
+      radial-gradient(circle at 80% 80%, hsla(var(--secondary), 0.10), transparent 45%);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* iOS Liquid Glass tab bar & sheet                                    */
+/* ------------------------------------------------------------------ */
+.ios-tab-label {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.ios-glass {
+  background: rgba(32, 32, 38, 0.62);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  backdrop-filter: blur(24px) saturate(190%);
+  border: 0.5px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.ios-lens {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.ios-sheet {
+  background: rgba(30, 30, 34, 0.78);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  border: 0.5px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 -10px 40px rgba(0, 0, 0, 0.4);
+}
+.light .ios-glass {
+  background: rgba(255, 255, 255, 0.76);
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 30px rgba(15, 23, 42, 0.14);
+}
+.light .ios-lens {
+  background: rgba(0, 0, 0, 0.06);
+  box-shadow: none;
+}
+.light .ios-sheet {
+  background: rgba(246, 246, 248, 0.86);
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 -10px 40px rgba(15, 23, 42, 0.18);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ios-glass, .ios-sheet { background: hsl(var(--card)); }
+}
+
+/* ------------------------------------------------------------------ */
+/* Mobile fit: no sideways scroll, no text inflation, real viewport    */
+/* ------------------------------------------------------------------ */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+}
+.min-h-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+/* iOS zooms into any focused field under 16px. */
+@media (hover: none) and (pointer: coarse) {
+  input:not(.terminal-input),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* AI assistant spotlight                                              */
+/* ------------------------------------------------------------------ */
+.ai-highlight {
+  border-radius: 1.25rem;
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 10px;
+  animation: ai-highlight-pulse 1.6s ease-in-out 3;
+  scroll-margin-top: 6rem;
+}
+@keyframes ai-highlight-pulse {
+  0%, 100% { outline-color: hsl(var(--primary)); outline-offset: 10px; }
+  50% { outline-color: hsl(var(--secondary)); outline-offset: 14px; }
+}
+.ai-highlight-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 30;
+  max-width: calc(100% - 20px);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: hsl(var(--primary-foreground));
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+  box-shadow: 0 6px 20px hsla(var(--primary), 0.4);
+  pointer-events: none;
+  animation: ai-badge-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes ai-badge-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-highlight { animation: none; }
 }
