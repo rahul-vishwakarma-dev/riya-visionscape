@@ -15,8 +15,8 @@ const SEO = ({
   description = ".NET Full Stack Developer building scalable web and desktop applications with .NET MVC, ASP.NET Core, C#, Angular and SQL Server. Founder & CFO of Tiffin Wale.",
   keywords = "Riya Tiwari, .NET Developer, Full Stack Developer, C#, ASP.NET Core, .NET MVC, Angular, SQL Server, Azure, POS System, Ahmedabad",
   author = "Riya Tiwari",
-  url = "https://riya-tiwarii-portfolio.vercel.app",
-  image = "https://riya-tiwarii-portfolio.vercel.app/og/home.jpg",
+  url = "https://riyatiwari.vercel.app",
+  image = "https://riyatiwari.vercel.app/og/home.jpg",
   type = "website"
 }: SEOProps) => {
   return (

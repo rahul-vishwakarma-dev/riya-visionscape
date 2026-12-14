@@ -2,7 +2,7 @@
 
 Personal portfolio of **Riya Tiwari**, .NET Full Stack Developer (C#, ASP.NET Core, Angular, SQL Server) and Founder & CFO of Tiffin Wale.
 
-**Live:** [riya-tiwarii-portfolio.vercel.app](https://riya-tiwarii-portfolio.vercel.app)
+**Live:** [riyatiwari.vercel.app](https://riyatiwari.vercel.app)
 
 ## Pages
 
