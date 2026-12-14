@@ -271,6 +271,7 @@ const HomePage = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.7 }}
+          data-ai-section="featured"
           className="mt-20 max-w-6xl mx-auto"
         >
           <div className="flex flex-wrap items-end justify-between gap-3">
@@ -310,6 +311,7 @@ const HomePage = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
+          data-ai-section="hire"
           className="mt-16 max-w-6xl mx-auto rounded-3xl border border-primary/25 bg-gradient-to-br from-primary/10 via-card/60 to-secondary/10 p-6 sm:p-10 text-center"
         >
           <h2 className="font-heading font-bold text-2xl sm:text-3xl tracking-tight">Have a role or project in mind?</h2>
