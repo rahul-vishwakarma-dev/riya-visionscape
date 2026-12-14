@@ -21,6 +21,7 @@ const JourneyPage = lazy(() => import('@/pages/JourneyPage'));
 const WorkPage = lazy(() => import('@/pages/WorkPage'));
 const ContactPage = lazy(() => import('@/pages/ContactPage'));
 const AdminAccessPage = lazy(() => import('@/pages/AdminAccess'));
+const AdminInsightsPage = lazy(() => import('@/pages/AdminInsights'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 const ProjectDetail = lazy(() => import('@/pages/ProjectDetail'));
 const ResumePage = lazy(() => import('@/pages/ResumePage'));
@@ -56,6 +57,7 @@ function AnimatedRoutes() {
           <Route path="/work" element={<WorkPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/admin/access" element={<AdminAccessPage />} />
+          <Route path="/admin/access/insights" element={<AdminInsightsPage />} />
           <Route path="/contacted" element={<Navigate to="/admin/access" replace />} />
           <Route path="/project/contacted" element={<Navigate to="/admin/access" replace />} />
           <Route path="/project/:projectId" element={<ProjectDetail />} />
