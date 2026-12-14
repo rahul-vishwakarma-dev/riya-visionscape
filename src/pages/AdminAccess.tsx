@@ -2,9 +2,8 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { BarChart3, Clock, Download, Eye, Mail, MessageSquare, Users } from 'lucide-react';
 import { AdminGate, AdminHeader, Panel, Stat, fmtDateTime, fmtDuration, useAdminData } from '@/components/admin/shared';
-import type { User } from 'firebase/auth';
 
-function Messages({ user }: { user: User }) {
+function Messages() {
   const { loading, error, sessions, views, events, contacts, refresh } = useAdminData(30);
 
   const quick = useMemo(() => ({
@@ -20,7 +19,7 @@ function Messages({ user }: { user: User }) {
 
   return (
     <div className="max-w-6xl mx-auto px-4 pt-24 pb-32 space-y-5">
-      <AdminHeader title="Messages" user={user} loading={loading} onRefresh={() => void refresh()}>
+      <AdminHeader title="Messages" loading={loading} onRefresh={() => void refresh()}>
         <Link to="/admin/access/insights" className="btn-primary-premium h-9 px-4 rounded-full inline-flex items-center gap-2 text-sm">
           <BarChart3 className="h-4 w-4" /> Insights
         </Link>
@@ -64,6 +63,6 @@ function Messages({ user }: { user: User }) {
   );
 }
 
-const AdminAccess = () => <AdminGate title="Admin">{(user) => <Messages user={user} />}</AdminGate>;
+const AdminAccess = () => <AdminGate title="Admin"><Messages /></AdminGate>;
 
 export default AdminAccess;

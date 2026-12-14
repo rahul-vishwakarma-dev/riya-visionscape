@@ -1,14 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
-import { onAuthStateChanged, signInWithEmailAndPassword, signOut, type User } from 'firebase/auth';
 import { collection, getDocs, limit, orderBy, query, Timestamp, where } from 'firebase/firestore';
-import { Loader2, LogOut, RefreshCw, type LucideIcon } from 'lucide-react';
+import { RefreshCw, type LucideIcon } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
-import { auth, db } from '@/lib/firebase';
+import { db } from '@/lib/firebase';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 
-// Only this account can read the data (enforced again by firestore.rules).
-const ADMIN_UID = 'cDb3iEeF8cPA2jBPugVUQxB3nDz2';
 const MAX_DOCS = 5000;
 
 export const RANGES = [
@@ -83,78 +79,28 @@ export function useAdminData(days: number) {
 
 // --- UI ----------------------------------------------------------------------
 
-function Login() {
-  const [email, setEmail] = useState('karmarahul67@gmail.com');
-  const [password, setPassword] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState('');
-
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setBusy(true);
-    setMsg('');
-    try {
-      await signInWithEmailAndPassword(auth, email.trim(), password);
-    } catch {
-      setMsg('Wrong email or password.');
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  return (
-    <div className="min-h-[70vh] flex items-center justify-center px-4">
-      <form onSubmit={submit} className="glass w-full max-w-sm rounded-3xl border border-border/60 p-6 sm:p-8 space-y-4">
-        <div>
-          <div className="text-[11px] font-mono uppercase tracking-[0.25em] text-primary">// admin.access</div>
-          <h1 className="mt-2 font-heading text-2xl font-bold">Sign in</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Contact messages and visitor insights.</p>
-        </div>
-        <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" autoComplete="username" className="h-11 rounded-xl" />
-        <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" autoComplete="current-password" className="h-11 rounded-xl" />
-        <Button type="submit" disabled={busy || !password} className="btn-primary-premium w-full h-11 rounded-xl">
-          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Sign in'}
-        </Button>
-        {msg && <p className="text-sm text-center text-muted-foreground">{msg}</p>}
-      </form>
-    </div>
-  );
-}
-
-/** Renders children only for the signed-in admin account. */
-export function AdminGate({ title, children }: { title: string; children: (user: User) => React.ReactNode }) {
-  const [user, setUser] = useState<User | null | undefined>(undefined);
-  useEffect(() => onAuthStateChanged(auth, setUser), []);
-
+/** Admin pages are public by the owner's choice; just sets the page title. */
+export function AdminGate({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <>
       <Helmet>
         <title>{title} | Riya Tiwari</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
-      {user === undefined ? (
-        <div className="min-h-[70vh] flex items-center justify-center"><Loader2 className="h-6 w-6 animate-spin text-muted-foreground" /></div>
-      ) : user && user.uid === ADMIN_UID ? (
-        children(user)
-      ) : (
-        <div className="pt-16">
-          {user && <p className="text-center text-sm text-muted-foreground">This account doesn't have admin access. <button className="underline" onClick={() => void signOut(auth)}>Sign out</button></p>}
-          <Login />
-        </div>
-      )}
+      {children}
     </>
   );
 }
 
-export function AdminHeader({ title, user, days, setDays, loading, onRefresh, children }: {
-  title: string; user: User; days?: number; setDays?: (d: number) => void; loading: boolean; onRefresh: () => void; children?: React.ReactNode;
+export function AdminHeader({ title, days, setDays, loading, onRefresh, children }: {
+  title: string; days?: number; setDays?: (d: number) => void; loading: boolean; onRefresh: () => void; children?: React.ReactNode;
 }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
         <div className="text-[11px] font-mono uppercase tracking-[0.25em] text-primary">// admin.access</div>
         <h1 className="mt-1 font-heading text-3xl font-bold">{title}</h1>
-        <p className="text-sm text-muted-foreground">{user.email}</p>
+        <p className="text-sm text-muted-foreground">Riya Tiwari · riyatiwari.vercel.app</p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {children}
@@ -162,7 +108,6 @@ export function AdminHeader({ title, user, days, setDays, loading, onRefresh, ch
           <button key={r.days} onClick={() => setDays(r.days)} className={`h-9 px-3 rounded-full text-sm border transition-colors ${days === r.days ? 'bg-primary text-primary-foreground border-primary' : 'border-border/60 hover:bg-muted/40'}`}>{r.label}</button>
         ))}
         <Button variant="outline" size="icon" className="rounded-full" onClick={onRefresh} aria-label="Refresh"><RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} /></Button>
-        <Button variant="outline" size="icon" className="rounded-full" onClick={() => void signOut(auth)} aria-label="Sign out"><LogOut className="h-4 w-4" /></Button>
       </div>
     </div>
   );

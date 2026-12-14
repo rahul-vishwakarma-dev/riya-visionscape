@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { User } from 'firebase/auth';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { ArrowLeft, ChevronDown, Clock, Download, Eye, LogIn, MessageSquare, MousePointerClick, Repeat, Search, Users } from 'lucide-react';
 import { AdminGate, AdminHeader, BarList, Panel, Stat, countBy, fmtDateTime, fmtDuration, useAdminData, type PageView, type Session } from '@/components/admin/shared';
@@ -16,7 +15,7 @@ const EVENT_LABELS: Record<string, string> = {
 };
 const cleanPath = (p: string) => p.split('?')[0];
 
-function Insights({ user }: { user: User }) {
+function Insights() {
   const [days, setDays] = useState(30);
   const { loading, error, sessions, views, events, refresh } = useAdminData(days);
   const [openSession, setOpenSession] = useState<string | null>(null);
@@ -106,7 +105,7 @@ function Insights({ user }: { user: User }) {
 
   return (
     <div className="max-w-6xl mx-auto px-4 pt-24 pb-32 space-y-5">
-      <AdminHeader title="Website insights" user={user} days={days} setDays={setDays} loading={loading} onRefresh={() => void refresh()}>
+      <AdminHeader title="Website insights" days={days} setDays={setDays} loading={loading} onRefresh={() => void refresh()}>
         <Link to="/admin/access" className="h-9 px-3 rounded-full inline-flex items-center gap-1.5 text-sm border border-border/60 hover:bg-muted/40">
           <ArrowLeft className="h-4 w-4" /> Messages
         </Link>
@@ -271,6 +270,6 @@ function Insights({ user }: { user: User }) {
   );
 }
 
-const AdminInsights = () => <AdminGate title="Insights">{(user) => <Insights user={user} />}</AdminGate>;
+const AdminInsights = () => <AdminGate title="Insights"><Insights /></AdminGate>;
 
 export default AdminInsights;
